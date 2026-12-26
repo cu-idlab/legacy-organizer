@@ -501,6 +501,67 @@ func (p *processor) processEntity(ctx context.Context, tx *sql.Tx, in Entity) (l
 		}
 	}
 
+	// if our searches yielded more than 1 result, see if they can be combined into one before continuing
+	if len(entities) > 1 {
+		// There's multiple entities with this attribute -- could either be
+		// because there was not enough information before to combine them
+		// together automatically, or they are genuinely separate entities
+		// that share an attribute.
+		//
+		// Example of the former: two messaging datasets are imported, one
+		// uses an old phone number for someone and the other uses the
+		// person's newer phone number, but only the old one has the person's
+		// name. Two entities are created since we have no way of knowing it
+		// is the same person. Then later, a contact list is imported which
+		// has both phone numbers in a single entity. In that case, the
+		// incoming entity will match both entities in the database because
+		// it looks up with both phone number attributes. Their names are
+		// compatible since one is non-empty, and the other is empty; it
+		// should be no harm to merge the two.
+		//
+		// Example of the latter: a husband and wife share an email address,
+		// like JoeAndJane@example.com. Obviously, these entities should
+		// not be combined, as one is named Jane and the other is named
+		// Joe! But if one of the entities is essentially empty (unnamed),
+		// there's no harm in combining since that existing empty entity
+		// could be either of them.
+		//
+		// Anyway, it's generally not safe to always merge duplicate entities,
+		// but it should be okay as long as their names are "compatible."
+		// (If it WAS always safe to do so, entities could never share
+		// identifying attributes, and we would have a different, less
+		// powerful schema design.
+		entityName, compatible := entityNamesCompatible(entities)
+		if compatible {
+			// not really sure which one to keep; but it doesn't really matter,
+			// any information missing on the one to keep that exists on the
+			// others (name, profile picture, etc.) will cascade over to it
+			entityToKeep := entities[0]
+			mergeEntities := entities[1:]
+
+			if err := p.tl.mergeEntities(ctx, tx, &entityToKeep, mergeEntities); err != nil {
+				return latentID{}, fmt.Errorf("failed merging entities: %w", err)
+			}
+
+			// the merged entities no longer exist, so we must not try to link any attributes to
+			// them below (that would violate foreign key constraints); from here on it's as if
+			// we only found the one we kept
+			entities = []Entity{entityToKeep}
+
+			if checkedLog := p.log.Check(zapcore.InfoLevel, "merged entities based on new information"); checkedLog != nil {
+				entityIDs := make([]uint64, 0, len(mergeEntities))
+				for _, ent := range mergeEntities {
+					entityIDs = append(entityIDs, ent.ID)
+				}
+				checkedLog.Write(
+					zap.String("unified_entity_name", entityName),
+					zap.Uint64("kept_entity_id", entityToKeep.ID),
+					zap.Uint64s("merged_entity_ids", entityIDs),
+				)
+			}
+		}
+	}
+
 	// if our searches yielded 0 results, we can insert the entity; if 1, we can update it
 	switch len(entities) {
 	case 0:
@@ -594,59 +655,6 @@ func (p *processor) processEntity(ctx context.Context, tx *sql.Tx, in Entity) (l
 			_, err := tx.ExecContext(ctx, `UPDATE entities SET `+setClause+` WHERE id=?`, args...) //nolint:gosec
 			if err != nil {
 				return latentID{}, fmt.Errorf("updating person %d (%+v): %w", entity.ID, in, err)
-			}
-		}
-
-	default:
-		// There's multiple entities with this attribute -- could either be
-		// because there was not enough information before to combine them
-		// together automatically, or they are genuinely separate entities
-		// that share an attribute.
-		//
-		// Example of the former: two messaging datasets are imported, one
-		// uses an old phone number for someone and the other uses the
-		// person's newer phone number, but only the old one has the person's
-		// name. Two entities are created since we have no way of knowing it
-		// is the same person. Then later, a contact list is imported which
-		// has both phone numbers in a single entity. In that case, the
-		// incoming entity will match both entities in the database because
-		// it looks up with both phone number attributes. Their names are
-		// compatible since one is non-empty, and the other is empty; it
-		// should be no harm to merge the two.
-		//
-		// Example of the latter: a husband and wife share an email address,
-		// like JoeAndJane@example.com. Obviously, these entities should
-		// not be combined, as one is named Jane and the other is named
-		// Joe! But if one of the entities is essentially empty (unnamed),
-		// there's no harm in combining since that existing empty entity
-		// could be either of them.
-		//
-		// Anyway, it's generally not safe to always merge duplicate entities,
-		// but it should be okay as long as their names are "compatible."
-		// (If it WAS always safe to do so, entities could never share
-		// identifying attributes, and we would have a different, less
-		// powerful schema design.
-		entityName, compatible := entityNamesCompatible(entities)
-		if compatible {
-			// not really sure which one to keep; but it doesn't really matter,
-			// any information missing on the one to keep that exists on the
-			// others (name, profile picture, etc.) will cascade over to it
-			entityToKeep := entities[0]
-			mergeEntities := entities[1:]
-
-			if err := p.tl.mergeEntities(ctx, tx, entityToKeep, mergeEntities); err != nil {
-				return latentID{}, fmt.Errorf("failed merging entities: %w", err)
-			}
-			if checkedLog := p.log.Check(zapcore.InfoLevel, "merged entities based on new information"); checkedLog != nil {
-				entityIDs := make([]uint64, 0, len(mergeEntities))
-				for _, ent := range mergeEntities {
-					entityIDs = append(entityIDs, ent.ID)
-				}
-				checkedLog.Write(
-					zap.String("unified_entity_name", entityName),
-					zap.Uint64("kept_entity_id", entityToKeep.ID),
-					zap.Uint64s("merged_entity_ids", entityIDs),
-				)
 			}
 		}
 	}
@@ -956,14 +964,14 @@ func (tl *Timeline) MergeEntities(ctx context.Context, entityIDToKeep uint64, en
 	}
 	defer tx.Rollback()
 
-	if err = tl.mergeEntities(ctx, tx, entKeep, entitiesToMerge); err != nil {
+	if err = tl.mergeEntities(ctx, tx, &entKeep, entitiesToMerge); err != nil {
 		return fmt.Errorf("merging entities: %w", err)
 	}
 
 	return tx.Commit()
 }
 
-func (tl *Timeline) mergeEntities(ctx context.Context, tx *sql.Tx, entKeep Entity, entitiesToMerge []Entity) error {
+func (tl *Timeline) mergeEntities(ctx context.Context, tx *sql.Tx, entKeep *Entity, entitiesToMerge []Entity) error {
 	for _, entMerge := range entitiesToMerge {
 		// bring over any information on the entity to merge that's missing on the entity to keep
 		if entMerge.Name != "" && entKeep.Name == "" {
