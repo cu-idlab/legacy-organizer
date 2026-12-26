@@ -1,0 +1,42 @@
+# Words that are part of how exports are built. A key, label, heading, file name or folder name
+# is kept only when every word in it is on this list (a plural "s" is ignored); anything else is
+# replaced and listed for review. Never add names of people or places.
+a about access accessibility account accuracy action active activity actor ad added additional address admin
+administrative advertiser after age agent agreement album alert all altitude amount an and android anniversary annotation anonymous
+answer any app apple application archive archived are armadillo as assistant at attachment attendee audience audio authentication
+author authorized autofill avatar backdated backup bar battery been begin bio birth birthdate birthday blocked blood body book
+bookmark brand browser business button buyer by caldav calendar call camera campus can candidate caption cart category center change changed channel charging
+chat check checked checkup checkin child children chrome city clip close closed clustering code coefficient collaborative collection
+college color comment commented common communication community company composer composition concentration condition confidence confirmation
+confirmed connected connection consent consumption contact content context contribution control conversation conversion cookie
+coordinate correspondence count country cover created creation creator crowdsourcing css csv currency current custom customer cutover daily
+data database date dating datr day declined default degree deleted deletion delivery description destination detail detected device dict digital dimension display distance
+document donation donor download drive dubbing duration e edit edited editor education ee email emoji employer enabled end entity entry error estimate
+event example exif experience expiration export exposure external extra f face facebook facial factor family favorite favourite fbid feature feed feedback field file filename filter filtered
+first fit flag focal folder follow follower following foot for forecast form format formatted frequent friend from full fundraiser game
+gaming gender generated generic geo geoblocked gif given gmail google grad graduated green granted graph group guest guidance guide gvoice had hangouts hardware has hash have
+header heading height hex hidden hierarchy high highlight history hobby home hometown how href html http https icloud icon id identifier ig image imei impression in inbox include included including
+info information inline input ins inserted install installed instagram instant interacted interaction interest interested internal internet into intro invitation invited invite
+ios ip is iso item job joinable joined joining journalist jpg json jurisdiction keep kid kind kms know label language last lat latest latitude legacy length
+lens letter level library life like liked likely limit line link linked list listing lite lng load loc local locale location locked log logged login logout longitude low mac machine made magic mail main maiden make
+management manufacturer map maps marketplace max maximum mbox me media member membership memory memo mention menu message messaging messenger meta metadata meter method metre middle milestone mime min minimum minute mobile
+mode model modification modified month mp music muted my name native navigation network new news next nickname no none not note notebook notification number object of off offer offset
+on one online only open opened option or order organization organizer orientation origin original os other owner page pair parent parking part participant partner passed password past path pattern payload
+payment peer pending people per percent period permission person personal phone phonetic photo picture pin pinned pixel pk place platform play played playlist png point poke pokee poker policy poll port position post postal posted poster
+predicted preference preferred preview previous price primary privacy private probability probable processed product profile profil project promotional pronoun property protection provider public published purchase push quality query question ram range rank
+rating ratio raw re react reacted reaction read recent received receiver recently recipient recognition recognized recommendation record recorded recording red reduce reel region registered registration rejected related relation relationship religious reminder
+remote removed repeated replied reply reported reporting request resource response responsiveness result retention review reward rgb ro role roll root rssi rule running sale sample sampled save saved scan scheduled school scoped score screen screenshot script search searched second secret section
+security seen segment self seller selling semantic send sender sent serial series server service session set setting shape share shared sharing shop shopping short shortcut show shown similar simplified single site size slider snippet sold some sort source spam span spec speed spent
+start starred start started state statistic stats status sticker still stop store stories story street strength string structured style subject submission subscriber subscribed subscription suffix suggested suite summary supplemental support survey sync system tab
+tag tagged taken takeout task technology tel template temporary terms text than that the theme thing think this thread threshold thumbnail tile time timeline timelines timestamp timezone tincan title to token top topic total track transaction transcription transit trash trashed trip two
+txt type udid ui unarchived uncategorized undo unfollowed uninstalled unit unknown unlisted unread unsent untitled update updated upload uploaded uri url usage use used user username utc v valid value variant vcard vcf ve vec velocity verification verified version vertical video view viewed viewer
+s violating visibility visit visited visual vitals voice volunteering voting walking was watch watched waypoint way we weather web website week were where which who width wifi window with word work wrote www x xml xmp year yellow yes you your youtube zipcode zip zone
+# spelled-out times and units
+am pm gmt usec ms ns nanos millis km cm mb gb kb
+# spaces and capitals as the exports write them
+imageviews mobileuploads vevent vcalendar vtimezone valarm vtodo daylight standard
+# contacts, maps and tracks
+cell fax pager pref jpeg heic q hl kml gpx kmz placemark point multigeometry linestring polygon schemadata simpledata outerboundaryis linearring
+trk trkpt trkseg wpt rte rtept ele lat lon desc cmt sym tessellate when timespan
+# photo lists from Apple
+img checksum
