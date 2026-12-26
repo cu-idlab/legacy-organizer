@@ -527,8 +527,8 @@ async function dataSourceOptions(ds) {
 				ownerPhoneInput.classList.remove('is-valid');
 				throw {
 					elem: ownerPhoneInput,
-					title: "Phone number required",
-					message: "The data source doesn't provide a phone number by itself. When no phone number is entered here as part of the data source options, we use the phone number of the timeline owner, but no phone number is known for the timeline owner. Please enter a phone number."
+					title: "Which phone number were these messages sent from?",
+					message: "The file does not say. This app needs the number to show which messages are yours. You can enter it on the next screen."
 				}
 			}
 			return;
