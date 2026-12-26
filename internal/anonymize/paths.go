@@ -110,16 +110,39 @@ func (m *Anonymizer) segment(parent, name string, last bool) string {
 // token replaces each letter and digit of a name and keeps its length. A name that was cut short still
 // starts like the full one, which importers rely on to match Google's photos with their details.
 func (m *Anonymizer) token(s string) string {
-	return namePart.ReplaceAllStringFunc(s, func(part string) string {
-		first := rune(part[0])
-		if first >= '0' && first <= '9' {
-			return m.numberInName(part)
+	var out strings.Builder
+	at, afterWord := 0, false
+	for _, found := range namePart.FindAllStringIndex(s, -1) {
+		out.WriteString(s[at:found[0]])
+		afterWord = afterWord && at == found[0]
+		part := s[found[0]:found[1]]
+		at = found[1]
+		switch isNumber := part[0] >= '0' && part[0] <= '9'; {
+		case isNumber && afterWord && len(part) <= maxKeptDigits:
+			// such as a year of birth in a username
+			out.WriteString(m.wordDigits(part))
+		case isNumber:
+			out.WriteString(m.numberInName(part))
+		case cameraName.MatchString(part):
+			out.WriteString(part)
+		default:
+			out.WriteString(m.letters(part))
+			afterWord = true
+			continue
 		}
-		if cameraName.MatchString(part) {
-			return part
-		}
-		return m.letters(part)
-	})
+		afterWord = false
+	}
+	out.WriteString(s[at:])
+	return out.String()
+}
+
+// wordDigits replaces digits one at a time, so that a name that was cut short still starts like the full one.
+func (m *Anonymizer) wordDigits(s string) string {
+	out := []byte(s)
+	for i := range out {
+		out[i] = '0' + byte(m.shuffled("digit/"+s[:i], 10)[s[i]-'0']) //nolint:mnd,gosec
+	}
+	return string(out)
 }
 
 func (m *Anonymizer) letters(s string) string {

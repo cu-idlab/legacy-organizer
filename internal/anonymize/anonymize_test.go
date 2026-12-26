@@ -563,3 +563,18 @@ func TestFolderInput(t *testing.T) {
 		t.Errorf("wrote over a copy: %v", err)
 	}
 }
+
+func TestDigitsOfAUsername(t *testing.T) {
+	changed := false
+	for i := range 20 {
+		m := newWithSecret([]byte{byte(i)}, nil)
+		out := m.Path("facebook-rosaquill57-2026-12-20-aB3dE5fG.zip")
+		changed = changed || !strings.Contains(out, "57-")
+		if copied := m.Path("beach (2).jpg"); !strings.HasSuffix(copied, " (2).jpg") {
+			t.Errorf("the number of a duplicate changed: %s", copied)
+		}
+	}
+	if !changed {
+		t.Error("the digits of a username stayed")
+	}
+}
