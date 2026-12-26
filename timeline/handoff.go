@@ -324,7 +324,7 @@ func prepareHandoffStaging(staging string) error {
 	if err != nil {
 		return fmt.Errorf("creating package folder: %w", err)
 	}
-	return os.WriteFile(marker, []byte("This package was not finished, so things are missing from it. Please do not hand it on.\r\n"), 0600)
+	return os.WriteFile(marker, []byte("This package was not finished, so things are missing from it. Please do not give it to anyone.\r\n"), 0600)
 }
 
 // checkHandoffSpace returns an error if the package is not going to fit.
