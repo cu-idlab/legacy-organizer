@@ -1,0 +1,14 @@
+{
+  "contact_verifications": [
+    {
+      "contact": "margaret.ellis@example.com",
+      "contact_type": 1,
+      "verification_time": 1461956902
+    },
+    {
+      "contact": "mellis57@example.org",
+      "contact_type": 1,
+      "verification_time": 1312775894
+    }
+  ]
+}

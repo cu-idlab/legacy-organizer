@@ -1,0 +1,21 @@
+{
+  "participants": [
+    {
+      "name": "Rosa Ellis"
+    },
+    {
+      "name": "Margaret Ellis"
+    }
+  ],
+  "messages": [
+    {
+      "sender_name": "Rosa Ellis",
+      "timestamp_ms": 1514800000000,
+      "content": "Happy new year! \u00f0\u009f\u008e\u0089",
+      "type": "Generic"
+    }
+  ],
+  "title": "Rosa Ellis",
+  "is_still_participant": true,
+  "thread_type": "Regular"
+}

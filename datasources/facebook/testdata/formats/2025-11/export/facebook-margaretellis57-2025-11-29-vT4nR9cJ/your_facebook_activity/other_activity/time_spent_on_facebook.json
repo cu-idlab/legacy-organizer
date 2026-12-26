@@ -1,0 +1,49 @@
+{
+  "timestamp": 1455584187,
+  "media": [],
+  "label_values": [
+    {
+      "label": "Placeholder label 1",
+      "vec": [
+        {
+          "dict": [
+            {
+              "label": "Placeholder label 1",
+              "timestamp_value": 1741919015
+            },
+            {
+              "label": "Placeholder label 2",
+              "timestamp_value": 1324405355
+            }
+          ]
+        },
+        {
+          "dict": [
+            {
+              "label": "Placeholder label 1",
+              "timestamp_value": 1676938322
+            },
+            {
+              "label": "Placeholder label 2",
+              "timestamp_value": 1471571461
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Placeholder label 2",
+      "dict": [
+        {
+          "label": "Placeholder label 1",
+          "value": "2025/11/02"
+        },
+        {
+          "label": "Placeholder label 2",
+          "value": "2025/11/02"
+        }
+      ]
+    }
+  ],
+  "fbid": "4375726400036255"
+}

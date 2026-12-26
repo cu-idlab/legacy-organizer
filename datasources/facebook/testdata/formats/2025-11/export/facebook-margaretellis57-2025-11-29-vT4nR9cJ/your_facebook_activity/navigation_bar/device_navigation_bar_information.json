@@ -1,0 +1,80 @@
+[
+  {
+    "media": [],
+    "label_values": [
+      {
+        "label": "Placeholder label 1",
+        "vec": [
+          {
+            "dict": [
+              {
+                "label": "Placeholder label 1",
+                "value": "Made-up value 959"
+              },
+              {
+                "label": "Placeholder label 2",
+                "timestamp_value": 1279599053
+              }
+            ]
+          },
+          {
+            "dict": [
+              {
+                "label": "Placeholder label 1",
+                "value": "Made-up value 296"
+              },
+              {
+                "label": "Placeholder label 2",
+                "timestamp_value": 1286129620
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Placeholder label 2",
+        "value": "Made-up value 280"
+      }
+    ],
+    "fbid": "9316718866889048"
+  },
+  {
+    "media": [],
+    "label_values": [
+      {
+        "label": "Placeholder label 1",
+        "vec": [
+          {
+            "dict": [
+              {
+                "label": "Placeholder label 1",
+                "value": "Made-up value 706"
+              },
+              {
+                "label": "Placeholder label 2",
+                "timestamp_value": 1673256036
+              }
+            ]
+          },
+          {
+            "dict": [
+              {
+                "label": "Placeholder label 1",
+                "value": "Made-up value 267"
+              },
+              {
+                "label": "Placeholder label 2",
+                "timestamp_value": 1713389583
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Placeholder label 2",
+        "value": "Made-up value 588"
+      }
+    ],
+    "fbid": "4686041959178489"
+  }
+]

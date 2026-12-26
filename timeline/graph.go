@@ -526,6 +526,12 @@ type ItemData struct {
 	// Size of the data in bytes, if known. If set, it must be correct.
 	Size uint64 `json:"size,omitempty"`
 
+	// Whether to store the data as a file even if it is a short text that
+	// would otherwise go in the database. Set this if the data is someone's
+	// file, which they'd expect to get back exactly as it was. (Text in the
+	// database is trimmed, and doesn't remember its character encoding.)
+	KeepAsFile bool `json:"keep_as_file,omitempty"`
+
 	// A function that returns a way to read the item's data.
 	Data DataFunc `json:"-"`
 }

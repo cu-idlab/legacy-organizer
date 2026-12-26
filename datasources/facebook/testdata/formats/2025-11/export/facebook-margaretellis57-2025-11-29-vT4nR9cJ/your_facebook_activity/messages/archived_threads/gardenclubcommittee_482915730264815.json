@@ -1,0 +1,45 @@
+{
+  "participants": [
+    {
+      "name": "Rosa Ellis"
+    },
+    {
+      "name": "Margaret Ellis"
+    }
+  ],
+  "messages": [
+    {
+      "sender_name": "Rosa Ellis",
+      "timestamp_ms": 1326562091352,
+      "content": "First tomatoes of the year.",
+      "reactions": [
+        {
+          "reaction": "\u00e2\u009d\u00a4",
+          "actor": "Margaret Ellis",
+          "timestamp": 1703680200
+        }
+      ],
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "Margaret Ellis",
+      "timestamp_ms": 1307260383895,
+      "content": "Is it Tuesday and/or Thursday?",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    }
+  ],
+  "title": "Garden club committee",
+  "is_still_participant": true,
+  "thread_path": "archived_threads/gardenclubcommittee_482915730264815",
+  "magic_words": [],
+  "image": {
+    "uri": "your_facebook_activity/messages/photos/490218374651029.png",
+    "creation_timestamp": 1682887722
+  },
+  "joinable_mode": {
+    "mode": 1,
+    "link": "https://example.com/join/o-t8KTjbKMXu"
+  }
+}

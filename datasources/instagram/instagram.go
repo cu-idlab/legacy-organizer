@@ -21,12 +21,13 @@ package instagram
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
-	"io/fs"
 	"path"
+	"regexp"
+	"slices"
+	"strings"
 	"time"
 
 	"github.com/timelinize/timelinize/datasources/facebook"
@@ -49,244 +50,290 @@ func init() {
 // Client implements the timeline.Client interface.
 type Client struct{}
 
+// These are the layouts seen so far; see also the comment in the layout.go file of the
+// facebook package, which this has a lot in common with:
+//
+//	2018 - early 2021  media.json, messages.json, profile.json, photos/, videos/, ... (see flat.go)
+//	2021 - 2022        account_information/personal_information.json, content/posts_1.json, media/, messages/
+//	2022 - 2023        personal_information/personal_information.json, content/ and messages/ later moved
+//	                   into your_instagram_activity/
+//	2024 -             personal_information/personal_information/personal_information.json,
+//	                   your_instagram_activity/media/posts_1.json, media/
+//
+// The last three exist in both JSON and HTML, with the same names of folders and files.
+//
+// There is a sample of these in testdata/formats, which the tests import.
+
+// contentFolders are the folders that have the lists of posts and stories.
+var contentFolders = []string{"content", "media"}
+
+// profilePaths are where the profile information is, newest first, either in the
+// root of the export or in one of the activity folders. In HTML exports, it's the
+// same with another extension.
+var profilePaths = []string{
+	"personal_information/personal_information/personal_information.json",
+	"personal_information/personal_information.json",
+	"account_information/personal_information.json",
+}
+
+const activityFolder = "your_instagram_activity"
+
+// contentFilename matches the lists of posts, and other lists that look the same.
+var contentFilename = regexp.MustCompile(`^(posts|reels|igtv_videos|archived_posts|profile_photos|other_content|stories)(_\d+)?\.(json|html)$`)
+
 // Recognize returns whether the file or folder is recognized.
 func (Client) Recognize(_ context.Context, dirEntry timeline.DirEntry, _ timeline.RecognizeParams) (timeline.Recognition, error) {
+	if !dirEntry.IsDir() {
+		return timeline.Recognition{}, nil
+	}
 	if dirEntry.FileExists("personal_information/personal_information/instagram_profile_information.json") &&
-		dirEntry.FileExists("your_instagram_activity") {
+		dirEntry.FileExists(activityFolder) {
 		return timeline.Recognition{Confidence: 1.0}, nil
 	}
-	if dirEntry.FileExists("media") &&
-		(dirEntry.FileExists(personalInformationPath2025) ||
-			dirEntry.FileExists(personalInformationPathPre2025) ||
-			dirEntry.FileExists(personalInformation2021)) {
+	hasProfile := slices.ContainsFunc(profilePaths, func(fpath string) bool {
+		return dirEntry.FileExists(fpath) || dirEntry.FileExists(htmlPath(fpath))
+	})
+	hasContent := slices.ContainsFunc([]string{"media", "content", "messages", activityFolder}, dirEntry.FileExists)
+	if (hasProfile && hasContent) || isFlat(dirEntry) {
 		return timeline.Recognition{Confidence: .95}, nil
+	}
+
+	if strings.HasPrefix(dirEntry.Name(), "instagram-") || dirEntry.FileExists(activityFolder) {
+		return timeline.Recognition{Confidence: .9}, nil
 	}
 	return timeline.Recognition{}, nil
 }
 
+// htmlPath returns the path that a JSON file has in an export in HTML format.
+func htmlPath(fpath string) string {
+	return strings.TrimSuffix(fpath, ".json") + ".html"
+}
+
 // FileImport imports data from the file or folder.
-func (c *Client) FileImport(_ context.Context, dirEntry timeline.DirEntry, params timeline.ImportParams) error {
-	// first, load the profile information
-	pi, err := c.getPersonalInfo(dirEntry.FS)
-	if err != nil {
-		return fmt.Errorf("loading profile: %w", err)
-	}
-	if len(pi.ProfileUser) == 0 {
-		return errors.New("no profile information found: missing profile user")
-	}
-	personalInfo := pi.ProfileUser[0].StringMapData
-
-	owner := timeline.Entity{
-		Name: personalInfo.Name.Value,
-		Attributes: []timeline.Attribute{
-			{
-				Name:     "instagram_username",
-				Value:    personalInfo.Username.Value,
-				Identity: true,
-			},
-			{
-				Name:  timeline.AttributeGender,
-				Value: personalInfo.Gender.Value,
-			},
-			{
-				Name:        timeline.AttributePhoneNumber,
-				Value:       personalInfo.PhoneNumber.Value,
-				Identifying: true,
-			},
-			{
-				Name:        timeline.AttributeEmail,
-				Value:       personalInfo.Email.Value,
-				Identifying: true,
-			},
-			{
-				Name:  "instagram_bio",
-				Value: personalInfo.Bio.Value,
-			},
-			{
-				Name:  "website",
-				Value: personalInfo.Website.Value,
-			},
-		},
-	}
-	if picFilename := pi.ProfileUser[0].MediaMapData.ProfilePhoto.URI; picFilename != "" {
-		owner.NewPicture = func(_ context.Context) (io.ReadCloser, error) {
-			return dirEntry.FS.Open(picFilename)
-		}
-	}
-	if personalInfo.DateOfBirth.Value != "" && personalInfo.DateOfBirth.Value != "1919-01-01" { // for some weird reason their default is 1919??
-		bd, err := time.Parse("2006-01-02", personalInfo.DateOfBirth.Value)
-		if err == nil {
-			owner.Attributes = append(owner.Attributes, timeline.Attribute{
-				Name:  "birth_date",
-				Value: bd,
-			})
-		}
+func (c *Client) FileImport(ctx context.Context, dirEntry timeline.DirEntry, params timeline.ImportParams) error {
+	imp := &importer{
+		d:      dirEntry,
+		params: params,
+		pages:  facebook.NewHTMLReader(dirEntry, params, facebook.InstagramZone),
 	}
 
-	// then, load the posts index
-	postIdx, err := c.getPostsIndex(dirEntry.FS)
-	if err != nil {
-		return fmt.Errorf("loading index: %w", err)
+	var err error
+	if isFlat(dirEntry) {
+		err = imp.importFlat(ctx)
+	} else {
+		err = imp.importFolders(ctx)
 	}
-	for _, post := range postIdx {
-		// a post may have multiple media items, we'll treat them as attachments
-
-		var ig *timeline.Graph
-		var firstMedia int
-
-		// if there is text, use that as the "main" item
-		if postText := post.allText(); postText != "" {
-			ig = &timeline.Graph{
-				Item: &timeline.Item{
-					Classification: timeline.ClassSocial,
-					Timestamp:      post.timestamp(),
-					Owner:          owner,
-					Content: timeline.ItemData{
-						Data: timeline.StringData(postText),
-					},
-					IntermediateLocation: post.filename,
-				},
-			}
-		} else if len(post.Media) > 0 {
-			item := post.Media[0].timelineItem(dirEntry.FS, owner)
-			ig = &timeline.Graph{Item: item}
-			firstMedia = 1 // the 0th media was used as the root of the graph
-		}
-
-		// add remaining media to graph
-		for i := firstMedia; i < len(post.Media); i++ {
-			ig.ToItem(timeline.RelAttachment, post.Media[i].timelineItem(dirEntry.FS, owner))
-		}
-
-		params.Pipeline <- ig
-	}
-
-	// stories
-	// TODO: Maybe stories should go into a collection
-	storyIdx, err := c.getStoryIndex(dirEntry.FS, params.Log)
-	if err != nil {
-		return err
-	}
-	for _, story := range storyIdx.IgStories {
-		params.Pipeline <- &timeline.Graph{
-			Item: &timeline.Item{
-				Timestamp:            time.Unix(story.CreationTimestamp, 0).UTC(),
-				Owner:                owner,
-				IntermediateLocation: story.URI,
-				Content: timeline.ItemData{
-					Filename: path.Base(story.URI),
-					Data: func(_ context.Context) (io.ReadCloser, error) {
-						return dirEntry.FS.Open(story.URI)
-					},
-				},
-				Metadata: timeline.Metadata{
-					"Caption": facebook.FixString(story.Title),
-				},
-			},
-		}
-	}
-
-	// messages
-	err = facebook.GetMessages("instagram", dirEntry, params)
 	if err != nil {
 		return err
 	}
 
+	if err := params.Report.AddUnread(dirEntry, describeUnread); err != nil {
+		return fmt.Errorf("looking for files that were not imported: %w", err)
+	}
 	return nil
 }
 
-func (c *Client) getPersonalInfo(fsys fs.FS) (instaPersonalInformation, error) {
-	var pi instaPersonalInformation
-
-	file, err := fsys.Open(personalInformationPathPre2025)
-	if errors.Is(err, fs.ErrNotExist) {
-		file, err = fsys.Open(personalInformationPath2025)
-	}
-	if errors.Is(err, fs.ErrNotExist) {
-		file, err = fsys.Open(personalInformation2021)
-	}
-	if err != nil {
-		return pi, err
-	}
-	defer file.Close()
-
-	err = json.NewDecoder(file).Decode(&pi)
-	if err != nil {
-		return pi, fmt.Errorf("decoding personal information file: %w", err)
-	}
-	return pi, nil
+// importer imports one export.
+type importer struct {
+	d      timeline.DirEntry
+	params timeline.ImportParams
+	owner  timeline.Entity
+	pages  *facebook.HTMLReader // for exports in HTML format
 }
 
-func (c *Client) getPostsIndex(fsys fs.FS) (instaPostsIndex, error) {
-	var all instaPostsIndex
-
-	makePostsFilename := func(prefix string, i int) string {
-		return fmt.Sprintf("%s%d.json", prefix, i)
+func (imp *importer) importFolders(ctx context.Context) error {
+	if err := imp.setOwner(ctx); err != nil {
+		return err
 	}
 
-	for i := 1; i < 10000; i++ {
-		// try different paths until we get the one that exists (the archive layout changed over the years)
-		postsFilename := makePostsFilename(instaPostsIndexPrefix2025, i)
-		file, err := fsys.Open(postsFilename)
-		if errors.Is(err, fs.ErrNotExist) {
-			postsFilename = makePostsFilename(instaPostsIndexPrefixPre2025, i)
-			file, err = fsys.Open(postsFilename)
-			if errors.Is(err, fs.ErrNotExist) {
-				break
+	for _, folder := range facebook.ActivityFolders(imp.d, contentFolders...) {
+		for _, contentFolder := range contentFolders {
+			entries, err := facebook.ReadDirNaturally(imp.d, path.Join(folder, contentFolder))
+			if err != nil {
+				return err
+			}
+			for _, entry := range entries {
+				match := contentFilename.FindStringSubmatch(entry.Name())
+				if match == nil || entry.IsDir() {
+					continue
+				}
+				fpath := path.Join(folder, contentFolder, entry.Name())
+				if facebook.HasJSONTwin(imp.d, fpath, imp.params) {
+					continue
+				}
+				err := facebook.ReadExportFile(ctx, imp.d, fpath, imp.params, func(data []byte) error {
+					return imp.importPosts(ctx, fpath, match[1], data)
+				})
+				if err != nil {
+					return err
+				}
 			}
 		}
-		if err != nil {
-			return nil, err
-		}
-
-		var idx instaPostsIndex
-		err = json.NewDecoder(file).Decode(&idx)
-		file.Close()
-		if err != nil {
-			return nil, fmt.Errorf("decoding posts index file %s: %w", postsFilename, err)
-		}
-
-		for i := range idx {
-			idx[i].filename = postsFilename
-		}
-
-		all = append(all, idx...)
 	}
 
-	return all, nil
+	return facebook.GetMessages(ctx, "instagram", imp.d, imp.params, imp.pages)
 }
 
-func (c *Client) getStoryIndex(fsys fs.FS, logger *zap.Logger) (instaStories, error) {
-	file, err := fsys.Open(instaStoryIndex2025)
-	if errors.Is(err, fs.ErrNotExist) {
-		file, err = fsys.Open(instaStoryIndexPre2025)
-	}
-	if errors.Is(err, fs.ErrNotExist) {
-		logger.Warn("no Instagram stories found")
-		return instaStories{}, nil
-	}
+// importPosts imports a file with a list of posts, or of a certain kind of posts.
+func (imp *importer) importPosts(ctx context.Context, fpath, kind string, data []byte) error {
+	posts, damaged, err := facebook.DecodeEntries(imp.pages, fpath, data, htmlPosts, "media", "uri")
 	if err != nil {
-		return instaStories{}, err
+		return err
 	}
-	defer file.Close()
+	unknown := 0
+	for _, post := range posts {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		// stories are only the media
+		if len(post.Media) == 0 && post.URI != "" {
+			post.Media, post.Title = []instaMedia{post.instaMedia}, ""
+		}
+		if len(post.Media) == 0 && post.Title == "" {
+			unknown++
+			continue
+		}
 
-	var idx instaStories
-	err = json.NewDecoder(file).Decode(&idx)
-	if err != nil {
-		return idx, fmt.Errorf("decoding stories index file: %w", err)
+		// TODO: Maybe stories should go into a collection
+		if kind == "stories" {
+			for _, story := range post.Media {
+				item := imp.mediaItem(story)
+				item.Metadata = timeline.Metadata{"Caption": facebook.FixString(story.Title)}
+				imp.params.Pipeline <- &timeline.Graph{Item: item}
+			}
+			continue
+		}
+		imp.importPost(post, fpath)
 	}
-
-	return idx, nil
+	imp.params.Report.Problems(fpath, "an entry could only be partly read", damaged)
+	imp.params.Report.Problems(fpath, "an entry is laid out in a way that this app doesn't know", unknown)
+	return nil
 }
 
-const (
-	personalInformation2021        = "account_information/personal_information.json"
-	personalInformationPathPre2025 = "personal_information/personal_information.json"
-	personalInformationPath2025    = "personal_information/personal_information/personal_information.json"
+// importPost imports a post, which must have media or a title. It may have multiple
+// media items, we'll treat them as attachments.
+func (imp *importer) importPost(post instaPost, fpath string) {
+	var ig *timeline.Graph
+	attachments := post.Media
 
-	instaPostsIndexPrefixPre2025 = "content/posts_"
-	instaPostsIndexPrefix2025    = "your_instagram_activity/media/posts_"
+	// if there is text, use that as the "main" item
+	if postText := post.allText(); postText != "" {
+		ig = &timeline.Graph{
+			Item: &timeline.Item{
+				Classification: timeline.ClassSocial,
+				Timestamp:      post.timestamp(),
+				Owner:          imp.owner,
+				Content: timeline.ItemData{
+					Data: timeline.StringData(postText),
+				},
+				IntermediateLocation: fpath,
+			},
+		}
+	} else {
+		// the 0th media is used as the root of the graph
+		ig = &timeline.Graph{Item: imp.mediaItem(attachments[0])}
+		attachments = attachments[1:]
+	}
 
-	instaStoryIndexPre2025 = "content/stories.json"
-	instaStoryIndex2025    = "your_instagram_activity/media/stories.json"
-)
+	// add remaining media to graph
+	for _, attachment := range attachments {
+		ig.ToItem(timeline.RelAttachment, imp.mediaItem(attachment))
+	}
+
+	imp.params.Pipeline <- ig
+}
+
+func (imp *importer) mediaItem(m instaMedia) *timeline.Item {
+	item := &timeline.Item{
+		Classification:       timeline.ClassSocial,
+		Timestamp:            unixTime(m.CreationTimestamp),
+		Location:             m.location(),
+		Owner:                imp.owner,
+		IntermediateLocation: m.URI,
+		Content: timeline.ItemData{
+			Filename: path.Base(m.URI),
+		},
+	}
+	if !imp.d.FileExists(m.URI) {
+		imp.params.Report.Expect(path.Join(imp.d.Filename, m.URI))
+		return item
+	}
+	imp.params.Report.MarkRead(path.Join(imp.d.Filename, m.URI))
+	item.Content.Data = func(_ context.Context) (io.ReadCloser, error) {
+		return imp.d.Open(m.URI)
+	}
+	return item
+}
+
+// setOwner sets the owner to the person in the profile. An export with multiple parts has
+// that in only one of them, so if there's none, the owner is the owner of the timeline.
+func (imp *importer) setOwner(ctx context.Context) error {
+	if repoOwner, ok := ctx.Value(timeline.RepoOwnerCtxKey).(timeline.Entity); ok {
+		imp.owner = timeline.Entity{ID: repoOwner.ID}
+	}
+
+	for _, folder := range append([]string{"."}, facebook.ActivityFolders(imp.d, "personal_information", "account_information")...) {
+		for _, profilePath := range profilePaths {
+			fpath := path.Join(folder, profilePath)
+			if !imp.d.FileExists(fpath) {
+				fpath = htmlPath(fpath)
+			}
+			if !imp.d.FileExists(fpath) {
+				continue
+			}
+			return facebook.ReadExportFile(ctx, imp.d, fpath, imp.params, func(data []byte) error {
+				profiles, _, err := facebook.DecodeEntries(imp.pages, fpath, data, htmlProfile, "string_map_data")
+				if err != nil {
+					return err
+				}
+				if len(profiles) == 0 {
+					return timeline.ErrUnknownLayout
+				}
+				owner, ok := profiles[0].owner(imp.d)
+				if !ok {
+					// the names of the fields are in the language of the account
+					return errProfileLanguage
+				}
+				imp.owner = owner
+				imp.pages.Owner = owner.Name
+				for _, picture := range profiles[0].MediaMapData {
+					imp.params.Report.MarkRead(path.Join(imp.d.Filename, picture.URI))
+				}
+				return nil
+			})
+		}
+	}
+	return nil
+}
+
+var errProfileLanguage = errors.New("the username isn't there, which can happen if Instagram was not used in English")
+
+func unixTime(seconds int64) time.Time {
+	if seconds == 0 {
+		return time.Time{}
+	}
+	return time.Unix(seconds, 0).UTC()
+}
+
+// describeUnread returns what kind of data a file has, or an empty string if
+// it's nothing that belongs in an archive of someone's life.
+func describeUnread(fpath string) string {
+	folder, _, inFolder := strings.Cut(strings.TrimPrefix(fpath, activityFolder+"/"), "/")
+	if inFolder {
+		if ext := strings.ToLower(path.Ext(fpath)); ext != ".json" && ext != ".txt" && ext != ".html" &&
+			slices.Contains([]string{"media", "photos", "videos", "stories", "profile", "direct"}, folder) {
+			return "photos and videos that its lists don't mention"
+		}
+		return facebook.DescribeUnread(fpath)
+	}
+	name := strings.TrimRight(strings.TrimSuffix(folder, path.Ext(folder)), "_-()0123456789")
+	switch name {
+	case "comments", "likes", "saved", "connections", "stories_activities", "guides":
+		return strings.ReplaceAll(name, "_", " ")
+	case "uploaded_contacts":
+		return "contacts"
+	case "account_history", "autofill", "checkout", "devices", "information_about_you", "searches", "seen_content", "settings":
+		return ""
+	}
+	return facebook.DescribeUnread(fpath)
+}

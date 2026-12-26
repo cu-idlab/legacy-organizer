@@ -1,0 +1,38 @@
+{
+  "videos_v2": [
+    {
+      "uri": "your_facebook_activity/posts/media/Videos_571920364816/620183749265013.mp4",
+      "creation_timestamp": 1243920766,
+      "media_metadata": {
+        "video_metadata": {
+          "exif_data": [
+            {
+              "upload_ip": "203.0.113.17",
+              "upload_timestamp": 0
+            }
+          ]
+        }
+      },
+      "description": "We finally painted the porch.",
+      "dubbing_info": [],
+      "media_variants": []
+    },
+    {
+      "uri": "your_facebook_activity/posts/media/Videos_571920364816/620183749265013.mp4",
+      "creation_timestamp": 1666156796,
+      "media_metadata": {
+        "video_metadata": {
+          "exif_data": [
+            {
+              "upload_ip": "203.0.113.198",
+              "upload_timestamp": 0
+            }
+          ]
+        }
+      },
+      "description": "Thank you all for the kind words \u00e2\u009d\u00a4\u00ef\u00b8\u008f",
+      "dubbing_info": [],
+      "media_variants": []
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "IMG_1.jpg",
+  "description": "First",
+  "imageViews": 4,
+  "creationTime": {
+    "timestamp": "1471176099",
+    "formatted": "x"
+  },
+  "photoTakenTime": {
+    "timestamp": "1471176000",
+    "formatted": "x"
+  },
+  "geoData": {
+    "latitude": 40.01,
+    "longitude": -105.27,
+    "altitude": 0.0,
+    "latitudeSpan": 0.0,
+    "longitudeSpan": 0.0
+  },
+  "url": "https://photos.google.com/photo/x"
+}

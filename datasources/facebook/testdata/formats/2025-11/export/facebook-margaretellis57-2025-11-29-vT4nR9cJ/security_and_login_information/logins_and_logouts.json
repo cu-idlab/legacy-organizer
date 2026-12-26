@@ -1,0 +1,16 @@
+{
+  "account_accesses_v2": [
+    {
+      "action": "Login",
+      "timestamp": 1394678683,
+      "site": "www.facebook.com",
+      "ip_address": "203.0.113.145"
+    },
+    {
+      "action": "Session updated",
+      "timestamp": 1550392712,
+      "site": "www.facebook.com",
+      "ip_address": "203.0.113.141"
+    }
+  ]
+}

@@ -91,6 +91,7 @@ function assignJobElements(containerElem, job) {
 		.job-progress-text,
 		.job-progress-text-detailed,
 		.job-message,
+		.job-result-message,
 		.job-status-indicator,
 		.job-status-dot,
 		.job-status,
@@ -571,7 +572,12 @@ function jobProgressUpdate(job) {
 
 	// message
 	for (const elem of $$(`.job-message.job-id-${job.id}`)) {
-		elem.innerText = job.message || "";
+		elem.innerText = job.state == "succeeded" ? "" : job.message || "";
+	}
+	// a job that is done only has a message if there's something the user should know
+	for (const elem of $$(`.job-result-message.job-id-${job.id}`)) {
+		elem.innerText = job.state == "succeeded" ? job.message || "" : "";
+		elem.classList.toggle('d-none', !elem.innerText);
 	}
 }
 

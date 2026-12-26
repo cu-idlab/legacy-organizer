@@ -1,0 +1,19 @@
+{
+  "linked_accounts": [
+    {
+      "service_name": "Instagram",
+      "native_app_id": 892052593338436,
+      "username": "margaret_example",
+      "email": "margaret.ellis@example.com",
+      "phone_number": "+13035550142",
+      "name": "Rosa Ellis"
+    },
+    {
+      "service_name": "Instagram",
+      "native_app_id": 970631517601657,
+      "username": "margaret_example",
+      "email": "mellis57@example.org",
+      "name": "Jos\u00c3\u00a9 \u00c3\u0081lvarez"
+    }
+  ]
+}

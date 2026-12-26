@@ -41,11 +41,14 @@ const JobTypeHandoff JobType = "handoff"
 // one, so they are written for them, and they only use characters that are
 // allowed on every common file system.
 const (
-	handoffStartPage       = "Open this first.html"
+	// HandoffStartPage is the name of the page to open. It also tells a package from any other folder.
+	HandoffStartPage = "Open this first.html"
+
 	handoffReadMe          = "Read me.txt"
 	handoffPhotosDir       = "Photos and videos"
 	handoffAudioDir        = "Audio"
 	handoffDocumentsDir    = "Documents"
+	handoffFoldersDir      = "Folders"
 	handoffAttachmentsDir  = "Attachments"
 	handoffPagesDir        = "Pages"
 	handoffDataDir         = "Data"
@@ -84,6 +87,8 @@ type HandoffInfo struct {
 	Videos        int             `json:"videos"`
 	Audio         int             `json:"audio"`
 	Albums        int             `json:"albums"`
+	Folders       int             `json:"folders"`      // folders that someone put together, and added
+	FolderFiles   int             `json:"folder_files"` // files in them
 	Posts         int             `json:"posts"`
 	Conversations int             `json:"conversations"`
 	Messages      int             `json:"messages"`

@@ -1,0 +1,21 @@
+{
+  "media": [],
+  "label_values": [
+    {
+      "label": "Placeholder label 1",
+      "timestamp_value": 1336881132
+    },
+    {
+      "label": "Placeholder label 2",
+      "dict": [
+        {
+          "timestamp_value": 1749254147
+        },
+        {
+          "timestamp_value": 1621882114
+        }
+      ]
+    }
+  ],
+  "fbid": "1344133089356930"
+}

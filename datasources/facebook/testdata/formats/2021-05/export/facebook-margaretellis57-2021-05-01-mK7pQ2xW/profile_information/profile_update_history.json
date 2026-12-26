@@ -1,0 +1,73 @@
+{
+  "profile_updates": [
+    {
+      "timestamp": 1272774750,
+      "attachments": [
+        {
+          "data": [
+            {
+              "life_event": {
+                "title": "Started a new job",
+                "start_date": {
+                  "year": 2011,
+                  "month": 4,
+                  "day": 4
+                },
+                "end_date": {
+                  "year": 1982,
+                  "month": 8,
+                  "day": 24
+                },
+                "place": {
+                  "name": "Fairhaven Community Hall",
+                  "coordinate": {
+                    "latitude": 38.687739,
+                    "longitude": -105.766394
+                  },
+                  "address": "12 Example Street, Fairhaven"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "data": [
+        {
+          "backdated_timestamp": 1471338333
+        }
+      ]
+    },
+    {
+      "timestamp": 1279528000,
+      "attachments": [
+        {
+          "data": [
+            {
+              "life_event": {
+                "title": "Started a new job",
+                "start_date": {
+                  "year": 2003,
+                  "month": 2,
+                  "day": 11
+                },
+                "place": {
+                  "name": "Fairhaven Community Hall",
+                  "coordinate": {
+                    "latitude": 40.992738,
+                    "longitude": -103.878662
+                  },
+                  "address": "12 Example Street, Fairhaven"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "data": [
+        {
+          "backdated_timestamp": 1346566276
+        }
+      ]
+    }
+  ]
+}

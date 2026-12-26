@@ -1,0 +1,51 @@
+{
+  "profile_user": [
+    {
+      "title": "",
+      "media_map_data": {
+        "Profile Photo": {
+          "uri": "media/other/1.jpg",
+          "creation_timestamp": 1600000000,
+          "title": ""
+        }
+      },
+      "string_map_data": {
+        "Email": {
+          "href": "",
+          "value": "margaret.ellis@example.com",
+          "timestamp": 0
+        },
+        "Phone Number": {
+          "href": "",
+          "value": "+15555550123",
+          "timestamp": 0
+        },
+        "Username": {
+          "href": "",
+          "value": "margaretellis57",
+          "timestamp": 0
+        },
+        "Name": {
+          "href": "",
+          "value": "Margaret Ellis",
+          "timestamp": 0
+        },
+        "Bio": {
+          "href": "",
+          "value": "Tomatoes & caf\u00c3\u00a9",
+          "timestamp": 0
+        },
+        "Gender": {
+          "href": "",
+          "value": "female",
+          "timestamp": 0
+        },
+        "Date of birth": {
+          "href": "",
+          "value": "1957-04-09",
+          "timestamp": 0
+        }
+      }
+    }
+  ]
+}

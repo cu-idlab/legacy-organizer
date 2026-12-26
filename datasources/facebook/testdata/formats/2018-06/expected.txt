@@ -1,0 +1,15 @@
+== facebook-margaretellis57
+
+media | 2017-12-31 23:58:20 | file 1_n.jpg (not here) | at photos_and_videos/Lake_abc/1_n.jpg | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis, gender=female, birth_date=1957-04-09, email_address=margaret.ellis@example.com) | Description="New stove"
+    -> in_collection: collection | "Kitchen remodel" | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis, gender=female, birth_date=1957-04-09, email_address=margaret.ellis@example.com) | Description="Before and after"
+
+media | file 1_n.jpg of 159 bytes | at photos_and_videos/Lake_abc/1_n.jpg | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis, gender=female, birth_date=1957-04-09, email_address=margaret.ellis@example.com)
+
+message | 2018-01-01 09:46:40 | "Happy new year! 🎉" | by Rosa Ellis (facebook_name=Rosa Ellis)
+    -> sent: Margaret Ellis (facebook_name=Margaret Ellis)
+
+social | 2018-01-01 00:00:00 | "A day at the café" | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis, gender=female, birth_date=1957-04-09, email_address=margaret.ellis@example.com) | Title="Margaret Ellis added a new photo."
+    -> attachment: social | 2017-12-31 23:58:20 | file 1_n.jpg (not here) | at photos_and_videos/Lake_abc/1_n.jpg | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis, gender=female, birth_date=1957-04-09, email_address=margaret.ellis@example.com) | Description="The lake in winter" Title="Lake"
+
+REPORT: Not brought in from facebook-margaretellis57, because this app doesn't read it yet: friends (1 file).
+

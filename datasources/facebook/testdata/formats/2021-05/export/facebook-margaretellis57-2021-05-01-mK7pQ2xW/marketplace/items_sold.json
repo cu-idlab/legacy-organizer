@@ -1,0 +1,36 @@
+{
+  "items_selling": [
+    {
+      "title": "Ladder",
+      "price": "$25",
+      "seller": "Margaret Ellis",
+      "created_timestamp": 1354382824,
+      "updated_timestamp": 1389934041,
+      "category": "Home and garden",
+      "marketplace": "Marketplace",
+      "location": {
+        "coordinate": {
+          "latitude": 38.356151,
+          "longitude": -104.075022
+        }
+      },
+      "description": "A day at the caf\u00c3\u00a9 with Jos\u00c3\u00a9 \u00f0\u009f\u0098\u0080"
+    },
+    {
+      "title": "Canning jars",
+      "price": "$25",
+      "seller": "Margaret Ellis",
+      "created_timestamp": 1444447928,
+      "updated_timestamp": 1464265547,
+      "category": "Home and garden",
+      "marketplace": "Marketplace",
+      "location": {
+        "coordinate": {
+          "latitude": 40.813825,
+          "longitude": -105.782598
+        }
+      },
+      "description": "First tomatoes of the year."
+    }
+  ]
+}

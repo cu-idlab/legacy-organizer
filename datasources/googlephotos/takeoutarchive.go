@@ -38,11 +38,7 @@ import (
 	"go.uber.org/zap"
 )
 
-const googlePhotosPath = "Takeout/Google Photos"
-
 func (fimp *FileImporter) listFromTakeoutArchive(ctx context.Context, opt timeline.ImportParams, dirEntry timeline.DirEntry) error {
-	fimp.truncatedNames = make(map[string]int)
-
 	var checkpoint string
 	if opt.Checkpoint != nil {
 		err := json.Unmarshal(opt.Checkpoint, &checkpoint)
@@ -53,24 +49,12 @@ func (fimp *FileImporter) listFromTakeoutArchive(ctx context.Context, opt timeli
 
 	albumFolders, err := fs.ReadDir(dirEntry.FS, dirEntry.Filename)
 	if err != nil {
-		return fmt.Errorf("getting album list from %s: %w", googlePhotosPath, err)
+		return fmt.Errorf("getting album list from %s: %w", dirEntry.FullPath(), err)
 	}
 
-	// We don't use Walk() because we need to control the order in which we read
-	// the files. It's quite niche, but I ran into it with my very first import
-	// test: filenames that are more than 47 characters, where the first 47 chars
-	// are all the same, are ambiguous when it comes to pairing the media file and
-	// the metadata sidecar file (.json), because Google truncates long filenames for
-	// some reason without an obvious way to undo the truncation deterministically.
-	// Before truncating, Google apparently sorts filenames in a folder by "natural
-	// sort", but Walk uses lexical sort. So we read the dir listings ourselves and
-	// sort album contents with a natural sort in order and remember truncated file
-	// names we've seen in order to hopefully accurately link a JSON file to its
-	// associated media file, and thus generate the same retrieval key for both
-	// files. This is needed because we can't be guaranteed that the media file and
-	// its sidecar will even be in the same archive/import; so the retrieval key
-	// lets us import partial item data as we discover it, but it HAS to be the
-	// same, and we use the filename for that, so we HAVE to reliably compute it.
+	// We don't use Walk() because we need to know which files are in a folder to match
+	// the media files with their metadata sidecar files (.json). See
+	// determineMediaFilenameInArchive for how that's done.
 	for _, albumFolder := range albumFolders {
 		if err := ctx.Err(); err != nil {
 			return err
@@ -81,7 +65,14 @@ func (fimp *FileImporter) listFromTakeoutArchive(ctx context.Context, opt timeli
 
 		thisAlbumFolderPath := path.Join(dirEntry.Filename, albumFolder.Name())
 
-		albumMeta, err := fimp.readAlbumMetadata(dirEntry, thisAlbumFolderPath)
+		// read album folder contents, then sort in what I think is the same way
+		// Google does before truncating long filenames
+		albumItems, err := fs.ReadDir(dirEntry.FS, thisAlbumFolderPath)
+		if err != nil {
+			return fmt.Errorf("reading album directory: %w", err)
+		}
+
+		albumMetaFilename, albumMeta, err := readAlbumMetadata(dirEntry, thisAlbumFolderPath, albumItems)
 		if err != nil {
 			if errors.Is(err, fs.ErrNotExist) {
 				opt.Log.Warn("album metadata not found; maybe it is in another archive or this folder is not an album",
@@ -91,16 +82,15 @@ func (fimp *FileImporter) listFromTakeoutArchive(ctx context.Context, opt timeli
 				opt.Log.Error("could not open album metadata",
 					zap.String("folder_path", thisAlbumFolderPath),
 					zap.Error(err))
+				opt.Report.Problem(thisAlbumFolderPath, "the title of this album could not be read")
 			}
+		} else {
+			opt.Report.MarkRead(path.Join(thisAlbumFolderPath, albumMetaFilename))
+		}
+		if dayFolder.MatchString(albumMeta.Title) {
+			albumMeta = albumArchiveMetadata{} // not an album that somebody made
 		}
 
-		// read album folder contents, then sort in what I think is the same way
-		// Google does before truncating long filenames -- this is crucial to
-		// matching up filenames correctly (metadata + media files)
-		albumItems, err := fs.ReadDir(dirEntry.FS, thisAlbumFolderPath)
-		if err != nil {
-			return fmt.Errorf("reading album directory: %w", err)
-		}
 		sort.Slice(albumItems, func(i, j int) bool {
 			iName, jName := albumItems[i].Name(), albumItems[j].Name()
 			iNameNoExt, jNameNoExt := strings.TrimSuffix(iName, path.Ext(iName)), strings.TrimSuffix(jName, path.Ext(jName))
@@ -112,7 +102,18 @@ func (fimp *FileImporter) listFromTakeoutArchive(ctx context.Context, opt timeli
 			return natural.Less(albumItems[i].Name(), albumItems[j].Name())
 		})
 
+		fimp.mediaNames = nil
 		for _, d := range albumItems {
+			if path.Ext(d.Name()) != ".json" {
+				fimp.mediaNames = append(fimp.mediaNames, d.Name())
+			}
+		}
+
+		for _, d := range albumItems {
+			if d.Name() == albumMetaFilename {
+				continue
+			}
+
 			// make pauses more responsive
 			if err := opt.Continue(); err != nil {
 				return err
@@ -121,7 +122,8 @@ func (fimp *FileImporter) listFromTakeoutArchive(ctx context.Context, opt timeli
 			fpath := path.Join(thisAlbumFolderPath, d.Name())
 			if checkpoint != "" {
 				if fpath != checkpoint {
-					continue // keep going until we find the checkpoint position
+					opt.Report.MarkRead(fpath) // by the part of the import before the interruption
+					continue                   // keep going until we find the checkpoint position
 				}
 				checkpoint = "" // at the checkpoint; clear it so we process all further items
 			}
@@ -131,6 +133,10 @@ func (fimp *FileImporter) listFromTakeoutArchive(ctx context.Context, opt timeli
 		}
 	}
 
+	if err := opt.Report.AddUnread(dirEntry, describeUnread); err != nil {
+		return fmt.Errorf("looking for files that were not imported: %w", err)
+	}
+
 	return nil
 }
 
@@ -138,12 +144,6 @@ func (fimp *FileImporter) processAlbumItem(ctx context.Context, albumMeta albumA
 	if err := ctx.Err(); err != nil {
 		return err
 	}
-	// skip the album metadata (it is consumed separately)
-	// TODO: Also skip/use print-subscriptions.json, shared_album_comments.json, user-generated-memory-titles.json,... I guess? I haven't seen those though
-	if d.Name() == albumMetadataFilename {
-		return nil
-	}
-
 	// skip directories (there shouldn't be any in the first place... since Google Photos doesn't support sub-albums)
 	if d.IsDir() {
 		return nil
@@ -154,14 +154,9 @@ func (fimp *FileImporter) processAlbumItem(ctx context.Context, albumMeta albumA
 	// skip sidecar movie files ("live photos") because we'll connect them when
 	// we process the actual photograph (hopefully they're in the same archive!)
 	if media.IsSidecarVideo(dirEntry.FS, fpath) {
+		opt.Report.MarkRead(fpath)
 		return nil
 	}
-
-	f, err := dirEntry.FS.Open(fpath)
-	if err != nil {
-		return err
-	}
-	defer f.Close()
 
 	var itemMeta mediaArchiveMetadata
 
@@ -171,23 +166,31 @@ func (fimp *FileImporter) processAlbumItem(ctx context.Context, albumMeta albumA
 
 	// if this is a JSON sidecar file, get the metadata it contains
 	if path.Ext(fpath) == ".json" {
-		err = json.NewDecoder(f).Decode(&itemMeta)
-		if err != nil {
-			return fmt.Errorf("decoding item metadata file %s: %w", fpath, err)
+		data, err := fs.ReadFile(dirEntry.FS, fpath)
+		if err == nil {
+			err = ignoreWrongTypes(json.Unmarshal(data, &itemMeta))
 		}
-
-		// I've heard that some JSON files in albums (other than the album metadata)
-		// might be something else, so as a quick sanity check make sure it contained
-		// what I presume is required info
-		if itemMeta.Title == "" || itemMeta.URL == "" {
+		if err != nil {
+			// one bad file shouldn't prevent importing the other ones
+			opt.Log.Error("could not read item metadata", zap.String("sidecar_file", fpath), zap.Error(err))
+			opt.Report.MarkRead(fpath)
+			opt.Report.Problem(fpath, "the details of this photo or video, like its date, are damaged or incomplete")
 			return nil
 		}
+
+		// Some JSON files in albums (other than the album metadata) are something else,
+		// like comments and print orders, so make sure it contained what every photo has.
+		// This is not marked as read, so that the report mentions it.
+		if itemMeta.Title == "" || (itemMeta.URL == "" && itemMeta.PhotoTakenTime.Timestamp == "") {
+			return nil
+		}
+		opt.Report.MarkRead(fpath)
 
 		// we don't totally trust the timstamp in the metadata file, but we'll
 		// take it in case the actual media file doesn't contain any
 		itemMeta.parsedPhotoTakenTime, err = itemMeta.timestamp()
 		if err != nil && !errors.Is(err, errNoTimestamp) {
-			return fmt.Errorf("parsing timestamp from item %s: %w", fpath, err)
+			opt.Report.Problem(fpath, "the date of this photo or video is in a format that this app doesn't know")
 		}
 
 		mediaFilePath = fimp.determineMediaFilenameInArchive(fpath, itemMeta)
@@ -196,6 +199,14 @@ func (fimp *FileImporter) processAlbumItem(ctx context.Context, albumMeta albumA
 			zap.String("target_file", mediaFilePath))
 	} else {
 		itemMeta.source = dirEntry
+		opt.Report.MarkRead(fpath)
+	}
+
+	// the sidecar and the media file may be in different archives
+	if itemMeta.source.FS == nil {
+		opt.Report.Expect(fimp.retrievalKey(mediaFilePath))
+	} else {
+		opt.Report.Found(fimp.retrievalKey(mediaFilePath))
 	}
 
 	ig := fimp.makeItemGraph(mediaFilePath, itemMeta, albumMeta, opt)
@@ -265,9 +276,7 @@ func (fimp *FileImporter) processAlbumItem(ctx context.Context, albumMeta albumA
 	}
 
 	// if item has an "-edited" variant, relate it
-	ext := path.Ext(mediaFilePath)
-	editedPath := strings.TrimSuffix(mediaFilePath, ext) + "-edited" + ext
-	if dirEntry.FileExists(editedPath) {
+	if editedPath := fimp.findEdited(mediaFilePath); editedPath != "" {
 		mediaFilePath = editedPath
 		edited := fimp.makeItemGraph(mediaFilePath, itemMeta, albumMeta, opt)
 		ig.ToItem(timeline.RelEdit, edited.Item)
@@ -293,7 +302,7 @@ func (fimp *FileImporter) makeItemGraph(mediaFilePath string, itemMeta mediaArch
 			"Description":  itemMeta.Description,
 			"Local folder": itemMeta.GooglePhotosOrigin.MobileUpload.DeviceFolder.LocalFolderName,
 			"Device type":  itemMeta.GooglePhotosOrigin.MobileUpload.DeviceType,
-			"Views":        itemMeta.ImageViews,
+			"Views":        string(itemMeta.ImageViews),
 			"URL":          itemMeta.URL,
 		},
 	}
@@ -331,9 +340,7 @@ func (fimp *FileImporter) makeItemGraph(mediaFilePath string, itemMeta mediaArch
 	// of the media file within the archive (if we're on the media file, it's just that
 	// path, but if we're on the sidecar JSON file, we have to construct it with heuristics
 	// since Google's naming convention isn't documented)
-	archiveName := fimp.exportIDFromArchiveFilename()
-	retKey := fmt.Sprintf("%s::%s::%s", dataSourceName, archiveName, mediaFilePath)
-	item.Retrieval.SetKey(retKey)
+	item.Retrieval.SetKey(fimp.retrievalKey(mediaFilePath))
 
 	// since we don't know the filename if we are on the picture file,
 	// and we don't know the data if we are on the metadata file, tell
@@ -384,6 +391,10 @@ func (fimp *FileImporter) makeItemGraph(mediaFilePath string, itemMeta mediaArch
 	return ig
 }
 
+func (fimp *FileImporter) retrievalKey(mediaFilePath string) string {
+	return fmt.Sprintf("%s::%s::%s", dataSourceName, fimp.exportIDFromArchiveFilename(), mediaFilePath)
+}
+
 // exportIDFromArchiveFilename returns the name of the archive without the positional
 // index(es) and without the extension. It assumes a Takeout archive filename that has
 // NOT been renamed.
@@ -403,7 +414,7 @@ func (fimp *FileImporter) makeItemGraph(mediaFilePath string, itemMeta mediaArch
 func (fimp *FileImporter) exportIDFromArchiveFilename() string {
 	// For "/foo/takeout-20240516T230250Z-003.zip/Takeout/Google Photos", strip the
 	// "Takeout/Google Photos" suffix to terminate the path at the root of the archive
-	base := filepath.Base(strings.TrimSuffix(fimp.filename, googlePhotosPath))
+	base := filepath.Base(filepath.Dir(filepath.Dir(fimp.filename)))
 	firstDashPos := strings.Index(base, "-")
 	if firstDashPos < 0 {
 		return base
@@ -416,23 +427,6 @@ func (fimp *FileImporter) exportIDFromArchiveFilename() string {
 	return base[:absoluteSecondDashPos]
 }
 
-func (fimp *FileImporter) readAlbumMetadata(d timeline.DirEntry, albumFolderPath string) (albumArchiveMetadata, error) {
-	albumMetadataFilePath := path.Join(d.Filename, albumFolderPath, albumMetadataFilename)
-	albumMetadataFile, err := d.FS.Open(albumMetadataFilePath)
-	if err != nil {
-		return albumArchiveMetadata{}, fmt.Errorf("opening metadata file %s: %w", albumMetadataFilename, err)
-	}
-	defer albumMetadataFile.Close()
-
-	var albumMeta albumArchiveMetadata
-	err = json.NewDecoder(albumMetadataFile).Decode(&albumMeta)
-	if err != nil {
-		return albumArchiveMetadata{}, fmt.Errorf("decoding album metadata file %s: %w", albumMetadataFilename, err)
-	}
-
-	return albumMeta, nil
-}
-
 const albumMetadataFilename = "metadata.json"
 
 type albumArchiveMetadata struct {
@@ -440,8 +434,8 @@ type albumArchiveMetadata struct {
 	Description string `json:"description"`
 	Access      string `json:"access"`
 	Date        struct {
-		Timestamp string `json:"timestamp"`
-		Formatted string `json:"formatted"`
+		Timestamp flexString `json:"timestamp"`
+		Formatted string     `json:"formatted"`
 	} `json:"date"`
 	GeoData struct {
 		Latitude      float64 `json:"latitude"`
@@ -453,8 +447,8 @@ type albumArchiveMetadata struct {
 	SharedAlbumComments []struct {
 		Text         string `json:"text,omitempty"`
 		CreationTime struct {
-			Timestamp string `json:"timestamp"`
-			Formatted string `json:"formatted"`
+			Timestamp flexString `json:"timestamp"`
+			Formatted string     `json:"formatted"`
 		} `json:"creationTime"`
 		ContentOwnerName string `json:"contentOwnerName"`
 		Liked            bool   `json:"liked,omitempty"`
@@ -462,16 +456,16 @@ type albumArchiveMetadata struct {
 }
 
 type mediaArchiveMetadata struct {
-	Title        string `json:"title"`
-	Description  string `json:"description"`
-	ImageViews   string `json:"imageViews"`
+	Title        string     `json:"title"`
+	Description  string     `json:"description"`
+	ImageViews   flexString `json:"imageViews"`
 	CreationTime struct {
-		Timestamp string `json:"timestamp"`
-		Formatted string `json:"formatted"`
+		Timestamp flexString `json:"timestamp"`
+		Formatted string     `json:"formatted"`
 	} `json:"creationTime"`
 	PhotoTakenTime struct {
-		Timestamp string `json:"timestamp"`
-		Formatted string `json:"formatted"`
+		Timestamp flexString `json:"timestamp"`
+		Formatted string     `json:"formatted"`
 	} `json:"photoTakenTime"`
 	GeoData struct {
 		Latitude      float64 `json:"latitude"`
@@ -503,8 +497,8 @@ type mediaArchiveMetadata struct {
 		} `json:"composition"`
 	} `json:"googlePhotosOrigin"`
 	PhotoLastModifiedTime struct {
-		Timestamp string `json:"timestamp"`
-		Formatted string `json:"formatted"`
+		Timestamp flexString `json:"timestamp"`
+		Formatted string     `json:"formatted"`
 	} `json:"photoLastModifiedTime"`
 
 	parsedPhotoTakenTime time.Time
@@ -553,7 +547,7 @@ func (m mediaArchiveMetadata) timestamp() (time.Time, error) {
 	if ts == "" {
 		return time.Time{}, errNoTimestamp
 	}
-	parsed, err := strconv.ParseInt(ts, 10, 64)
+	parsed, err := strconv.ParseInt(string(ts), 10, 64)
 	if err != nil {
 		return time.Time{}, err
 	}
@@ -564,9 +558,8 @@ func (m mediaArchiveMetadata) timestamp() (time.Time, error) {
 // determineMediaFilenameInArchive returns the path to the media file in the archive
 // that is associated with the given JSON sidecar metadata filepath.
 //
-// Google Photos export truncates long filenames. This function uses a lexical approach
-// with the help of some count state to assemble the image filename that can be used to
-// read it in the archive.
+// The result has to be the same whether or not the media file is in the same archive as
+// its sidecar, since it's part of the retrieval key, which is what brings them together.
 func (fimp *FileImporter) determineMediaFilenameInArchive(jsonFilePath string, itemMeta mediaArchiveMetadata) string {
 	// target media file will be in the same directory
 	dir := path.Dir(jsonFilePath)
@@ -575,55 +568,50 @@ func (fimp *FileImporter) determineMediaFilenameInArchive(jsonFilePath string, i
 	// what we hope is the filename in the archive based on... experience
 	// (none of this is documented, but there's some writeups at TODO: link...)
 	titleExt := path.Ext(itemMeta.Title)
-	transformedTitle := strings.ReplaceAll(itemMeta.Title, "&", "_")
-	transformedTitle = strings.ReplaceAll(transformedTitle, "?", "_")
-	titleWithoutExt := strings.TrimSuffix(transformedTitle, titleExt)
+	titleWithoutExt := []rune(strings.TrimSuffix(itemMeta.Title, titleExt))
 
 	// Google truncates filenames longer than this (sans extension)
 	const maxLength = 47
-
-	// truncating filenames obviously introduces the chance of filename
-	// collisions, if multiple files have the same long prefix; additionally,
-	// they may also collide with a file whose entire name is the prefix (i.e.
-	// collision with a file that is exactly the max length that does not get
-	// truncated) -- for that reason, we need to count how many times we see
-	// each filename up to the max length -- including path since each folder
-	// has a distinct file list -- even if the name is not longer than the
-	// max length.
-
-	// if the filename is long enough, Google truncates it, so we need
-	// to reconstruct it; this depends on the order we're reading the files,
-	// because Google auto-increments a "uniqueness suffix" in the form of
-	// "(N)" where N is how many times that truncated filename has already
-	// appeared before this.
-	truncateAt := min(maxLength, len(titleWithoutExt))
-	truncatedTitle := titleWithoutExt[:truncateAt]
-	truncatedTitleWithDir := path.Join(dir, truncatedTitle)
-	fullTruncatedName := truncatedTitleWithDir + titleExt
-
-	// then count this "hit" for the name
-	fimp.truncatedNames[fullTruncatedName]++
-
-	// now read the count; it will be at least 1
-	seenCount := fimp.truncatedNames[fullTruncatedName]
-
 	if len(titleWithoutExt) > maxLength {
-		// a uniqueness suffix is only inserted (before the extension) if the
-		// truncated filename has not already been seen in our walk, so if this
-		// is the first (or only) occurrence, just return the truncated filename
-		if seenCount == 1 {
-			return fullTruncatedName
-		}
+		titleWithoutExt = titleWithoutExt[:maxLength]
+	}
+	name := string(titleWithoutExt) + titleExt
 
-		// otherwise, insert the uniqueness suffix between the truncated filename and
-		// the extension; use seenCount-1 because the first instance doesn't have a
-		// "uniqueness suffix (N)", the second one has "(1)", third has "(2)", etc;
-		// it's how many times we've *already* seen this name before this
-		return fmt.Sprintf("%s(%d)%s", truncatedTitleWithDir, seenCount-1, titleExt)
+	// If multiple files would have the same name, either because they do, or because it got
+	// truncated, Google adds a number to all but the first: "IMG(1).jpg". That's also done for
+	// the sidecar files, but the number is at the end there: "IMG.jpg.supplemental-metadata(1).json"
+	// (we can't count them instead, since the others may be in another archive).
+	if number := sidecarNumber(path.Base(jsonFilePath), itemMeta.Title); number > 0 {
+		name = insertBeforeExt(name, fmt.Sprintf("(%d)", number))
 	}
 
-	// short filenames are great... so simple (I think)
-	return path.Join(dir, itemMeta.Title)
+	if found := findMedia(fimp.mediaNames, name); found != "" {
+		return path.Join(dir, found)
+	}
+
+	// the media file isn't here; it may be in another archive, so do our best to get its exact name
+	return path.Join(dir, forbiddenCharacters.Replace(name))
+}
+
+// forbiddenCharacters replaces the characters that Google is known to replace in filenames.
+var forbiddenCharacters = strings.NewReplacer("&", "_", "?", "_", "%", "_", "'", "_", "/", "_")
+
+// findEdited returns the path of the edited variant of a media file, or an empty string
+// if it has none in the folder that's being imported.
+func (fimp *FileImporter) findEdited(mediaFilePath string) string {
+	dir, name := path.Split(mediaFilePath)
+	ext := path.Ext(name)
+	stem := strings.TrimSuffix(name, ext)
+	number := numberSuffix.FindString(stem) // the edited variant of IMG(1).jpg is IMG-edited(1).jpg
+	for _, suffix := range editedSuffixes {
+		edited := strings.TrimSuffix(stem, number) + suffix + number + ext
+		for _, candidate := range fimp.mediaNames {
+			if normalizeName(candidate) == normalizeName(edited) {
+				return path.Join(dir, candidate)
+			}
+		}
+	}
+	return ""
 }
 
 // isBadTimestamp tries to detect timestamps that are bad/corrupted, which would generally come from

@@ -1,0 +1,38 @@
+{
+  "participants": [
+    {
+      "name": "Dorothy Okafor"
+    },
+    {
+      "name": "Margaret Ellis"
+    }
+  ],
+  "messages": [
+    {
+      "sender_name": "Dorothy Okafor",
+      "timestamp_ms": 1552941938605,
+      "content": "Does anyone still have the lake photos?",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "Margaret Ellis",
+      "timestamp_ms": 1473004618727,
+      "content": "Happy birthday! \u00f0\u009f\u008e\u0082",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    }
+  ],
+  "title": "Dorothy Okafor",
+  "is_still_participant": true,
+  "thread_path": "archived_threads/dorothyokafor_10258374619203847",
+  "magic_words": [],
+  "image": {
+    "uri": "your_facebook_activity/messages/photos/490218374651029.png",
+    "creation_timestamp": 1388895676
+  },
+  "joinable_mode": {
+    "mode": 1,
+    "link": "https://example.com/join/jhfrKsxRNQ9u"
+  }
+}

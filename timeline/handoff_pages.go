@@ -109,6 +109,7 @@ func (a *handoffArchive) writePages(job *ActiveJob, w *handoffWriter) error {
 	for _, write := range []func() error{
 		pw.writeGallery,
 		pw.writeAlbums,
+		pw.writeFolders,
 		pw.writePosts,
 		pw.writeConversations,
 		pw.writeEmails,
@@ -133,6 +134,7 @@ func (pw *handoffPagesWriter) makeMenu() {
 		}
 	}
 	add(len(pw.a.gallery) > 0, "Photos and videos", "photos.html", info.gallerySummary())
+	add(info.Folders > 0, "Folders", "folders.html", handoffMany(info.FolderFiles, "file")+" in "+handoffMany(info.Folders, "folder"))
 	add(info.Albums > 0, "Albums", "albums.html", handoffMany(info.Albums, "album"))
 	add(info.Posts > 0, "Posts", "posts.html", handoffMany(info.Posts, "post"))
 	add(info.Messages > 0, "Messages", "messages.html",
@@ -263,6 +265,7 @@ type handoffFileView struct {
 	Sources  string
 	People   string
 	Albums   []handoffMenuEntry
+	Folders  []handoffMenuEntry
 	Moving   string // moving version of the photo
 	Size     string
 	Missing  bool
@@ -320,6 +323,10 @@ func (pw *handoffPagesWriter) fileView(f *handoffFile, it *handoffItem) handoffF
 		v.Albums = append(v.Albums, handoffMenuEntry{Title: album.name, Page: album.page})
 	}
 
+	for _, folder := range f.folders {
+		v.Folders = append(v.Folders, handoffMenuEntry{Title: folder.title(), Page: folder.page})
+	}
+
 	// describe it only with what we know
 	switch {
 	case v.Caption != "":
@@ -333,11 +340,14 @@ func (pw *handoffPagesWriter) fileView(f *handoffFile, it *handoffItem) handoffF
 }
 
 func (pw *handoffPagesWriter) writeGallery() error {
-	if len(pw.a.gallery) == 0 {
-		return nil
-	}
 	for i, album := range pw.a.albums {
 		album.page = fmt.Sprintf("album-%d.html", i+1)
+	}
+	for i, folder := range pw.a.folders {
+		folder.page = fmt.Sprintf("folder-%d.html", i+1)
+	}
+	if len(pw.a.gallery) == 0 {
+		return nil
 	}
 
 	years := groupByYear("photos-", pw.a.gallery, func(f *handoffFile) time.Time { return f.best().time })
@@ -363,9 +373,12 @@ func (pw *handoffPagesWriter) writeGallery() error {
 					}
 				}
 				views = append(views, v)
-				albums := make([]string, 0, len(f.albums))
+				albums := make([]string, 0, len(f.albums)+len(f.folders))
 				for _, album := range f.albums {
 					albums = append(albums, album.name)
+				}
+				for _, folder := range f.folders {
+					albums = append(albums, folder.title())
 				}
 				label := "Photo"
 				if v.Kind != "photo" {
@@ -432,6 +445,50 @@ func (pw *handoffPagesWriter) writeAlbums() error {
 				v := pw.fileView(f, f.best())
 				v.ID = fmt.Sprintf("p%d", i+1)
 				views = append(views, v)
+			}
+			return views, nil
+		})
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (pw *handoffPagesWriter) writeFolders() error {
+	if len(pw.a.folders) == 0 {
+		return nil
+	}
+	tiles := make([]handoffTile, 0, len(pw.a.folders))
+	for _, folder := range pw.a.folders {
+		tile := handoffTile{Title: folder.title(), Page: folder.page, Summary: handoffMany(len(folder.items), "file")}
+		for _, it := range folder.items {
+			if it.file.preview != "" {
+				tile.Preview = it.file.preview
+				break
+			}
+		}
+		tiles = append(tiles, tile)
+	}
+	if err := pw.page("folders.html", "tiles.html", handoffPage{Title: "Folders", Section: "folders.html", Content: tiles}); err != nil {
+		return err
+	}
+	for _, folder := range pw.a.folders {
+		p := handoffPage{Title: "Folder: " + folder.title(), Section: "folders.html", Up: &handoffMenuEntry{Title: "All folders", Page: "folders.html"}}
+		err := paginated(pw, strings.TrimSuffix(folder.page, ".html"), "gallery.html", p, folder.items, handoffPhotosPerPage, func(filename string, items []*handoffItem) (any, error) {
+			views := make([]handoffFileView, 0, len(items))
+			for i, it := range items {
+				v := pw.fileView(it.file, it)
+				v.ID = fmt.Sprintf("p%d", i+1)
+				views = append(views, v)
+				if it.page != "" {
+					continue // it's in the gallery, so it can already be found
+				}
+				it.page = filename + "#" + v.ID
+				err := pw.search.add(handoffSearchEntry{Page: it.page, Kind: "File", Date: v.Date, Title: v.Name, Text: folder.title()})
+				if err != nil {
+					return nil, err
+				}
 			}
 			return views, nil
 		})
@@ -725,7 +782,7 @@ func (pw *handoffPagesWriter) writeAbout() error {
 func (pw *handoffPagesWriter) writeStart() error {
 	p := handoffPage{Title: "Archive", Section: "start"}
 	p.Pages = handoffPagesDir + "/"
-	if err := pw.render(handoffStartPage, "start.html", p); err != nil {
+	if err := pw.render(HandoffStartPage, "start.html", p); err != nil {
 		return err
 	}
 	return pw.w.createFrom(handoffReadMe, []byte(pw.a.readMe()))
@@ -799,6 +856,8 @@ func (it *handoffItem) dateText() string {
 	switch {
 	case it.time.IsZero():
 		return ""
+	case !it.before.IsZero():
+		return handoffFrameText(it.time, it.before)
 	case it.approx:
 		return "around " + it.time.Format(handoffDateFormat)
 	case !it.until.IsZero():
@@ -808,6 +867,25 @@ func (it *handoffItem) dateText() string {
 		return it.time.Format(handoffDateTimeFormat) + " to " + it.until.Format(handoffDateTimeFormat)
 	}
 	return it.time.Format(handoffDateTimeFormat)
+}
+
+// handoffFrameText describes a time that is only known to be
+// between two others, as precisely as they are and no more.
+func handoffFrameText(from, before time.Time) string {
+	const decade = 10
+	switch {
+	case from.YearDay() == 1 && before.Equal(from.AddDate(1, 0, 0)):
+		return strconv.Itoa(from.Year())
+	case from.YearDay() == 1 && from.Year()%decade == 0 && before.Equal(from.AddDate(decade, 0, 0)):
+		return strconv.Itoa(from.Year()) + "s"
+	case from.YearDay() == 1 && before.YearDay() == 1 && before.Year() > from.Year():
+		return fmt.Sprintf("%d to %d", from.Year(), before.Year()-1)
+	case from.Day() == 1 && before.Equal(from.AddDate(0, 1, 0)):
+		return from.Format("January 2006")
+	case !before.After(from.AddDate(0, 0, 1)):
+		return from.Format(handoffDateFormat)
+	}
+	return "around " + from.Format(handoffDateFormat)
 }
 
 func (it *handoffItem) kindText() string {

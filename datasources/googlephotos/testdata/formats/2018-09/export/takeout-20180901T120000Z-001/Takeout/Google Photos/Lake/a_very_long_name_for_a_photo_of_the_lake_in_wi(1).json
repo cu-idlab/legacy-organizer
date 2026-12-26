@@ -1,0 +1,21 @@
+{
+  "title": "a_very_long_name_for_a_photo_of_the_lake_in_winter_2.jpg",
+  "description": "",
+  "imageViews": "3",
+  "creationTime": {
+    "timestamp": "1471200099",
+    "formatted": "x"
+  },
+  "photoTakenTime": {
+    "timestamp": "1471200000",
+    "formatted": "x"
+  },
+  "geoData": {
+    "latitude": 40.01,
+    "longitude": -105.27,
+    "altitude": 0.0,
+    "latitudeSpan": 0.0,
+    "longitudeSpan": 0.0
+  },
+  "url": "https://photos.google.com/photo/x"
+}

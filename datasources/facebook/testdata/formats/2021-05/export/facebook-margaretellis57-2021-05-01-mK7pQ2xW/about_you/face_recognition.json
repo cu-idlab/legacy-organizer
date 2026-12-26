@@ -1,0 +1,9 @@
+{
+  "facial_data": {
+    "threshold_green": 0.92,
+    "threshold_yellow": 0.81,
+    "threshold_red": 0.64,
+    "example_count": 20,
+    "raw_data": "97Mi5VQvdmoBEqNecm-BwPYbAMVTWzLvKCX39gaq"
+  }
+}

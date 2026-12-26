@@ -1,0 +1,30 @@
+[
+  {
+    "timestamp": 1604173322,
+    "media": [],
+    "label_values": [
+      {
+        "label": "Placeholder label 1"
+      },
+      {
+        "label": "Placeholder label 2",
+        "value": "https://www.facebook.com/made-up-page-96/"
+      }
+    ],
+    "fbid": "6429505393604064"
+  },
+  {
+    "timestamp": 1620509044,
+    "media": [],
+    "label_values": [
+      {
+        "label": "Placeholder label 1"
+      },
+      {
+        "label": "Placeholder label 2",
+        "value": "Made-up value 741"
+      }
+    ],
+    "fbid": "7776782299197733"
+  }
+]

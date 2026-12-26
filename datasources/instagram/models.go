@@ -21,47 +21,44 @@ package instagram
 import (
 	"context"
 	"io"
-	"io/fs"
-	"path"
+	"slices"
+	"strings"
 	"time"
 
 	"github.com/timelinize/timelinize/datasources/facebook"
 	"github.com/timelinize/timelinize/timeline"
 )
 
-type instaPostsIndex []instaPost
-
 type instaPost struct {
 	Media []instaMedia `json:"media"`
 
-	// usually for posts with multiple media
-	Title             string `json:"title,omitempty"`
-	CreationTimestamp int64  `json:"creation_timestamp,omitempty"`
-
-	filename string
+	// The title and timestamp here are usually for posts with multiple media.
+	// In lists of only media, like stories, each entry is the media itself.
+	instaMedia
 }
 
 // allText returns a concatenation of all the titles in the post.
 func (p instaPost) allText() string {
-	s := facebook.FixString(p.Title)
-	for _, m := range p.Media {
-		if m.Title != "" {
-			if s != "" {
-				s += "\n\n"
-			}
-			s += facebook.FixString(m.Title)
+	var texts []string
+	add := func(title string) {
+		if text := facebook.FixString(title); text != "" && !slices.Contains(texts, text) {
+			texts = append(texts, text)
 		}
 	}
-	return s
+	add(p.Title)
+	for _, m := range p.Media {
+		add(m.Title)
+	}
+	return strings.Join(texts, "\n\n")
 }
 
 // timestamp returns the timestamp of the post, or if not set,
 // the timestamp of the first media item.
 func (p instaPost) timestamp() time.Time {
-	if p.CreationTimestamp > 0 {
-		return time.Unix(p.CreationTimestamp, 0)
+	if p.CreationTimestamp == 0 && len(p.Media) > 0 {
+		return unixTime(p.Media[0].CreationTimestamp)
 	}
-	return time.Unix(p.Media[0].CreationTimestamp, 0)
+	return unixTime(p.CreationTimestamp)
 }
 
 type instaMedia struct {
@@ -71,32 +68,13 @@ type instaMedia struct {
 	Title             string         `json:"title"`
 }
 
-func (m instaMedia) timelineItem(fsys fs.FS, owner timeline.Entity) *timeline.Item {
-	return &timeline.Item{
-		Classification:       timeline.ClassSocial,
-		Timestamp:            time.Unix(m.CreationTimestamp, 0),
-		Location:             m.location(),
-		Owner:                owner,
-		IntermediateLocation: m.URI,
-		Content: timeline.ItemData{
-			Filename: path.Base(m.URI),
-			Data: func(_ context.Context) (io.ReadCloser, error) {
-				return fsys.Open(m.URI)
-			},
-		},
-	}
-}
-
 func (m instaMedia) location() timeline.Location {
-	var l timeline.Location
-	if len(m.MediaMetadata.PhotoMetadata.ExifData) > 0 {
-		l.Latitude = &m.MediaMetadata.PhotoMetadata.ExifData[0].Latitude
-		l.Longitude = &m.MediaMetadata.PhotoMetadata.ExifData[0].Longitude
-	} else if len(m.MediaMetadata.VideoMetadata.ExifData) > 0 {
-		l.Latitude = &m.MediaMetadata.VideoMetadata.ExifData[0].Latitude
-		l.Longitude = &m.MediaMetadata.VideoMetadata.ExifData[0].Longitude
+	for _, exif := range slices.Concat(m.MediaMetadata.PhotoMetadata.ExifData, m.MediaMetadata.VideoMetadata.ExifData) {
+		if exif.Latitude != 0 || exif.Longitude != 0 {
+			return timeline.Location{Latitude: &exif.Latitude, Longitude: &exif.Longitude}
+		}
 	}
-	return l
+	return timeline.Location{}
 }
 
 type instaMediaMeta struct {
@@ -113,41 +91,101 @@ type instaExifData struct {
 	Longitude float64 `json:"longitude"`
 }
 
-type instaPersonalInformation struct {
-	ProfileUser []struct {
-		Title        string `json:"title"`
-		MediaMapData struct {
-			ProfilePhoto struct {
-				URI               string `json:"uri"`
-				CreationTimestamp int64  `json:"creation_timestamp"`
-				Title             string `json:"title"`
-			} `json:"Profile Photo"`
-		} `json:"media_map_data"`
-		StringMapData struct {
-			Email          instaProfileData `json:"Email"`
-			PhoneNumber    instaProfileData `json:"Phone Number"`
-			PhoneConfirmed instaProfileData `json:"Phone Confirmed"`
-			Username       instaProfileData `json:"Username"`
-			Name           instaProfileData `json:"Name"`
-			Bio            instaProfileData `json:"Bio"`
-			Gender         instaProfileData `json:"Gender"`
-			DateOfBirth    instaProfileData `json:"Date of birth"`
-			Website        instaProfileData `json:"Website"`
-			PrivateAccount instaProfileData `json:"Private Account"`
-		} `json:"string_map_data"`
-	} `json:"profile_user"`
+type instaProfile struct {
+	MediaMapData  map[string]instaMedia       `json:"media_map_data"`
+	StringMapData map[string]instaProfileData `json:"string_map_data"`
 }
 
 type instaProfileData struct {
-	Href      string `json:"href"`
-	Value     string `json:"value"`
-	Timestamp int64  `json:"timestamp"`
+	Value string `json:"value"`
 }
 
-type instaStories struct {
-	IgStories []struct {
-		URI               string `json:"uri"`
-		CreationTimestamp int64  `json:"creation_timestamp"`
-		Title             string `json:"title"`
-	} `json:"ig_stories"`
+// owner returns the owner of the account, and false if the username isn't known.
+func (p instaProfile) owner(d timeline.DirEntry) (timeline.Entity, bool) {
+	value := func(label string) string {
+		for key, data := range p.StringMapData {
+			if strings.EqualFold(key, label) {
+				return facebook.FixString(data.Value)
+			}
+		}
+		return ""
+	}
+	var pictureURI string
+	for _, picture := range p.MediaMapData { // the only one is "Profile Photo"
+		pictureURI = picture.URI
+	}
+	username := value("Username")
+	return newOwner(d, profile{
+		Name:        value("Name"),
+		Username:    username,
+		Gender:      value("Gender"),
+		PhoneNumber: value("Phone Number"),
+		Email:       value("Email"),
+		Biography:   value("Bio"),
+		Website:     value("Website"),
+		DateOfBirth: value("Date of birth"),
+	}, pictureURI), username != ""
+}
+
+// profile has the same information about the owner in every layout; the tags
+// are for the profile.json of flat exports.
+type profile struct {
+	Name        string `json:"name"`
+	Username    string `json:"username"`
+	Gender      string `json:"gender"`
+	PhoneNumber string `json:"phone_number"`
+	Email       string `json:"email"`
+	Biography   string `json:"biography"`
+	Website     string `json:"website"`
+	DateOfBirth string `json:"date_of_birth"`
+}
+
+func newOwner(d timeline.DirEntry, p profile, pictureURI string) timeline.Entity {
+	owner := timeline.Entity{
+		Name: p.Name,
+		Attributes: []timeline.Attribute{
+			{
+				Name:     "instagram_username",
+				Value:    p.Username,
+				Identity: true,
+			},
+			{
+				Name:  timeline.AttributeGender,
+				Value: p.Gender,
+			},
+			{
+				Name:        timeline.AttributePhoneNumber,
+				Value:       p.PhoneNumber,
+				Identifying: true,
+			},
+			{
+				Name:        timeline.AttributeEmail,
+				Value:       p.Email,
+				Identifying: true,
+			},
+			{
+				Name:  "instagram_bio",
+				Value: p.Biography,
+			},
+			{
+				Name:  "website",
+				Value: p.Website,
+			},
+		},
+	}
+	if pictureURI != "" && d.FileExists(pictureURI) {
+		owner.NewPicture = func(_ context.Context) (io.ReadCloser, error) {
+			return d.Open(pictureURI)
+		}
+	}
+	if p.DateOfBirth != "" && p.DateOfBirth != "1919-01-01" { // for some weird reason their default is 1919??
+		bd, err := time.Parse(time.DateOnly, p.DateOfBirth)
+		if err == nil {
+			owner.Attributes = append(owner.Attributes, timeline.Attribute{
+				Name:  "birth_date",
+				Value: bd,
+			})
+		}
+	}
+	return owner
 }

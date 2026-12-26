@@ -1,0 +1,36 @@
+{
+  "saves_v2": [
+    {
+      "timestamp": 1255470836,
+      "attachments": [
+        {
+          "data": [
+            {
+              "event": {
+                "name": "Choir concert",
+                "start_timestamp": 1753054874,
+                "end_timestamp": 0
+              }
+            }
+          ]
+        }
+      ],
+      "title": "Made-up title 923"
+    },
+    {
+      "timestamp": 1669951666,
+      "attachments": [
+        {
+          "data": [
+            {
+              "external_context": {
+                "name": "Made-up name 185"
+              }
+            }
+          ]
+        }
+      ],
+      "title": "Made-up title 472"
+    }
+  ]
+}

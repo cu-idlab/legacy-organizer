@@ -1,0 +1,28 @@
+{
+  "reactions": [
+    {
+      "timestamp": 1490141793,
+      "data": [
+        {
+          "reaction": {
+            "reaction": "LIKE",
+            "actor": "Margaret Ellis"
+          }
+        }
+      ],
+      "title": "Margaret Ellis likes Jos\u00c3\u00a9 \u00c3\u0081lvarez's photo."
+    },
+    {
+      "timestamp": 1263963314,
+      "data": [
+        {
+          "reaction": {
+            "reaction": "LOVE",
+            "actor": "Margaret Ellis"
+          }
+        }
+      ],
+      "title": "Margaret Ellis likes Jos\u00c3\u00a9 \u00c3\u0081lvarez's photo."
+    }
+  ]
+}

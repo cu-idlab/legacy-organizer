@@ -1,0 +1,18 @@
+== takeout-20220901T120000Z-001/Takeout/Google Fotos
+
+media | 2016-08-14 12:00:00 | file IMG_1.jpg (not here) | at Urlaub/IMG_1.jpg | location 40.01,-105.27 | URL="https://photos.google.com/photo/x" Views="3"
+    -> in_collection: collection | "Urlaub"
+    -> edit: media | 2016-08-14 12:00:00 | file IMG_1.jpg (not here) | at Urlaub/IMG_1-bearbeitet.jpg | location 40.01,-105.27 | URL="https://photos.google.com/photo/x" Views="3"
+
+media | 2016-08-14 12:00:00 | file IMG_2.jpg (not here) | at Fotos von 2016/IMG_2.jpg | location 40.01,-105.27 | URL="https://photos.google.com/photo/x" Views="3"
+    -> includes: Rosa Ellis (google_photos_name=Rosa Ellis)
+
+media | file  of 159 bytes | at Urlaub/IMG_1.jpg
+    -> in_collection: collection | "Urlaub"
+    -> edit: media | file  of 160 bytes | at Urlaub/IMG_1-bearbeitet.jpg
+
+media | file  of 160 bytes | at Fotos von 2016/IMG_2.jpg
+
+media | file  of 160 bytes | at Urlaub/IMG_1-bearbeitet.jpg
+    -> in_collection: collection | "Urlaub"
+

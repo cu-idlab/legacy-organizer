@@ -1,0 +1,50 @@
+== facebook-margaretellis57-2025-11-29-vT4nR9cJ
+
+media | 2009-06-02 05:32:46 | file 620183749265013.mp4 (not here) | at your_facebook_activity/posts/media/Videos_571920364816/620183749265013.mp4 | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis, gender=female, birth_date=1957-04-09, email_address=margaret.ellis@example.com) | Description="We finally painted the porch." Upload IP="203.0.113.17"
+
+media | 2013-05-30 12:02:26 | file 490218374651029.png (not here) | at your_facebook_activity/posts/media/Kitchenremodel_571920364815/490218374651029.png | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis, gender=female, birth_date=1957-04-09, email_address=margaret.ellis@example.com) | Upload IP="203.0.113.180"
+
+media | 2020-08-03 05:16:06 | file 490218374651029.png (not here) | at your_facebook_activity/posts/media/Kitchenremodel_571920364815/490218374651029.png | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis, gender=female, birth_date=1957-04-09, email_address=margaret.ellis@example.com) | Upload IP="203.0.113.48"
+
+media | 2022-10-19 05:19:56 | file 620183749265013.mp4 (not here) | at your_facebook_activity/posts/media/Videos_571920364816/620183749265013.mp4 | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis, gender=female, birth_date=1957-04-09, email_address=margaret.ellis@example.com) | Description="Thank you all for the kind words ❤️" Upload IP="203.0.113.198"
+
+media | 2022-11-28 11:32:42 | file 490218374651029.png (not here) | at your_facebook_activity/posts/media/Kitchenremodel_571920364815/490218374651029.png | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis, gender=female, birth_date=1957-04-09, email_address=margaret.ellis@example.com)
+    -> in_collection: collection | "Kitchen remodel" | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis, gender=female, birth_date=1957-04-09, email_address=margaret.ellis@example.com) | Description="Made-up description 791"
+
+media | file 490218374651029.png of 346 bytes | at your_facebook_activity/posts/media/Kitchenremodel_571920364815/490218374651029.png | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis, gender=female, birth_date=1957-04-09, email_address=margaret.ellis@example.com)
+
+message | 2011-06-05 07:53:03 | "Is it Tuesday and/or Thursday?" | by Margaret Ellis (facebook_name=Margaret Ellis)
+    -> sent: Rosa Ellis (facebook_name=Rosa Ellis)
+
+message | 2012-01-14 17:28:11 | "First tomatoes of the year." | by Rosa Ellis (facebook_name=Rosa Ellis)
+    -> sent: Margaret Ellis (facebook_name=Margaret Ellis)
+    <- reacted ❤: Margaret Ellis (facebook_name=Margaret Ellis)
+
+message | 2016-09-04 15:56:58 | "Happy birthday! 🎂" | by Margaret Ellis (facebook_name=Margaret Ellis)
+    -> sent: Dorothy Okafor (facebook_name=Dorothy Okafor)
+
+message | 2019-03-18 20:45:38 | "Does anyone still have the lake photos?" | by Dorothy Okafor (facebook_name=Dorothy Okafor)
+    -> sent: Margaret Ellis (facebook_name=Margaret Ellis)
+
+message | 2021-11-22 01:59:34 | "A day at the café with José 😀" | by Margaret Ellis (facebook_name=Margaret Ellis)
+    -> sent: Rosa Ellis (facebook_name=Rosa Ellis)
+
+message | 2022-04-18 05:42:33 | "Thank you all for the kind words ❤️" | by Margaret Ellis (facebook_name=Margaret Ellis)
+    -> sent: Dorothy Okafor (facebook_name=Dorothy Okafor)
+
+message | 2023-06-03 08:22:08 | file 490218374651029.png (not here) | at your_facebook_activity/messages/photos/490218374651029.png | by Rosa Ellis (facebook_name=Rosa Ellis)
+    -> sent: Margaret Ellis (facebook_name=Margaret Ellis)
+
+message | 2024-05-27 22:13:36 | "We finally painted the porch." | by Dorothy Okafor (facebook_name=Dorothy Okafor)
+    -> sent: Margaret Ellis (facebook_name=Margaret Ellis)
+
+message | file 490218374651029.png of 348 bytes | at your_facebook_activity/messages/photos/490218374651029.png
+
+social | 2020-07-18 16:05:24 | "" | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis, gender=female, birth_date=1957-04-09, email_address=margaret.ellis@example.com) | Backdated to="1979-01-01 00:00:00 +0000 UTC" Title="Margaret Ellis added a new photo."
+    -> attachment: social | 2011-12-01 00:00:00 | "Started a new job" | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis, gender=female, birth_date=1957-04-09, email_address=margaret.ellis@example.com)
+
+REPORT: Some of this could not be read, so keep the original export:
+• facebook-margaretellis57-2025-11-29-vT4nR9cJ: a photo or video that it mentions isn't there; if the export has more parts, import those too
+
+Not brought in from facebook-margaretellis57-2025-11-29-vT4nR9cJ, because this app doesn't read it yet: comments and reactions (3 files), events (4 files), facebook gaming (2 files), facebook marketplace (24 files), facebook payments (4 files), friends (6 files), fundraisers (3 files), groups (12 files), other details of posts (3 files), pages (3 files), saved items and collections (2 files), shops (1 file).
+

@@ -1,0 +1,24 @@
+{
+  "timestamp": 1322523367,
+  "media": [],
+  "label_values": [
+    {
+      "label": "Placeholder label 1",
+      "vec": [
+        {
+          "dict": [
+            {
+              "label": "Placeholder label 1",
+              "timestamp_value": 1238790312
+            },
+            {
+              "label": "Placeholder label 2",
+              "value": "Made-up value 797"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fbid": "2669598783666733"
+}

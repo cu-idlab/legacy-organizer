@@ -1,0 +1,30 @@
+== instagram-margaretellis57-2022-06-01-abcDEF12
+
+message | 2020-09-14 16:00:00 | file 5.jpg (not here) | at messages/inbox/rosaellis_123/photos/5.jpg | by Rosa Ellis (instagram_name=Rosa Ellis)
+    -> sent: Margaret Ellis (instagram_name=Margaret Ellis)
+
+message | 2020-09-14 16:01:00 | "Rosa sent an attachment.\nPaint colors\npaintshop.example\nhttps://www.instagram.com/p/MadeUp/" | by Rosa Ellis (instagram_name=Rosa Ellis)
+    -> sent: Margaret Ellis (instagram_name=Margaret Ellis)
+
+message | 2020-09-14 16:02:00 | "It is not done yet" | by Margaret Ellis (instagram_name=Margaret Ellis)
+    -> sent: Rosa Ellis (instagram_name=Rosa Ellis)
+    <- reacted 😂: Rosa Ellis (instagram_name=Rosa Ellis)
+
+message | 2020-09-14 16:02:00 | "ha" | by Rosa Ellis (instagram_name=Rosa Ellis)
+    -> sent: Margaret Ellis (instagram_name=Margaret Ellis)
+
+message | 2020-09-14 16:02:00 | "ha" | by Rosa Ellis (instagram_name=Rosa Ellis)
+    -> sent: Margaret Ellis (instagram_name=Margaret Ellis)
+
+message | file 5.jpg of 160 bytes | at messages/inbox/rosaellis_123/photos/5.jpg
+
+social | 2020-01-02 20:00:00 | file 3.jpg of 160 bytes | at media/posts/202009/3.jpg | location 43.0722,-89.4008 | by Margaret Ellis (instagram_username=margaretellis57, email_address=margaret.ellis@example.com, birth_date=1957-04-09)
+
+social | 2020-09-13 13:26:00 | "Porch, before and after 🎨\nWhat do you think?" | at content/posts_1.html | by Margaret Ellis (instagram_username=margaretellis57, email_address=margaret.ellis@example.com, birth_date=1957-04-09)
+    -> attachment: social | 2020-09-13 13:26:00 | file 1.jpg of 160 bytes | at media/posts/202009/1.jpg | by Margaret Ellis (instagram_username=margaretellis57, email_address=margaret.ellis@example.com, birth_date=1957-04-09)
+    -> attachment: social | 2020-09-13 13:26:00 | file 2.jpg of 160 bytes | at media/posts/202009/2.jpg | by Margaret Ellis (instagram_username=margaretellis57, email_address=margaret.ellis@example.com, birth_date=1957-04-09)
+
+social | 2020-09-14 08:30:00 | file 4.jpg of 160 bytes | at media/stories/202009/4.jpg | by Margaret Ellis (instagram_username=margaretellis57, email_address=margaret.ellis@example.com, birth_date=1957-04-09) | Caption="Good morning"
+
+REPORT: Not brought in from instagram-margaretellis57-2022-06-01-abcDEF12, because this app doesn't read it yet: likes (1 file).
+

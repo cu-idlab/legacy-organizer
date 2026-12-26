@@ -1,0 +1,72 @@
+{
+  "viewed_things": [
+    {
+      "name": "Made-up name 241",
+      "description": "Made-up description 983",
+      "children": [
+        {
+          "name": "Made-up name 987",
+          "description": "Made-up description 594",
+          "entries": [
+            {
+              "timestamp": 1299151197,
+              "data": {
+                "name": "Made-up name 262",
+                "uri": "https://www.facebook.com/made-up-page-811/",
+                "watch_time": "42 seconds"
+              }
+            },
+            {
+              "timestamp": 1239774732,
+              "data": {
+                "name": "Made-up name 247",
+                "uri": "https://www.facebook.com/made-up-page-816/",
+                "watch_time": "42 seconds"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Made-up name 943",
+          "description": "Made-up description 404",
+          "entries": [
+            {
+              "timestamp": 1428140190,
+              "data": {
+                "uri": "https://www.facebook.com/made-up-page-288/",
+                "name": "Made-up name 513"
+              }
+            },
+            {
+              "timestamp": 1376813154,
+              "data": {
+                "uri": "https://www.facebook.com/made-up-page-225/",
+                "name": "Made-up name 470"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Made-up name 617",
+      "description": "Made-up description 751",
+      "entries": [
+        {
+          "timestamp": 1322930125,
+          "data": {
+            "name": "Made-up name 697",
+            "uri": "https://www.facebook.com/made-up-page-494/"
+          }
+        },
+        {
+          "timestamp": 1583152153,
+          "data": {
+            "name": "Made-up name 820",
+            "uri": "https://www.facebook.com/made-up-page-116/"
+          }
+        }
+      ]
+    }
+  ]
+}

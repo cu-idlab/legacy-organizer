@@ -5,9 +5,7 @@ import (
 )
 
 func TestDetermineMediaFilenameInArchive(t *testing.T) {
-	fimp := &FileImporter{
-		truncatedNames: make(map[string]int),
-	}
+	fimp := new(FileImporter)
 
 	for i, test := range []struct {
 		inputJSONFilePath string
@@ -43,6 +41,29 @@ func TestDetermineMediaFilenameInArchive(t *testing.T) {
 			inputJSONFilePath: "abcdefghijklmnopqrstu-vwxyzabcde-fghijklmnopqr(2).json",
 			inputMeta:         mediaArchiveMetadata{Title: "abcdefghijklmnopqrstu-vwxyzabcde-fghijklmnopqrst-3.jpg"},
 			expect:            "abcdefghijklmnopqrstu-vwxyzabcde-fghijklmnopqrs(2).jpg",
+		},
+		{
+			// two photos with the same name, until 2024
+			inputJSONFilePath: "IMG_1234.JPG(1).json",
+			inputMeta:         mediaArchiveMetadata{Title: "IMG_1234.JPG"},
+			expect:            "IMG_1234(1).JPG",
+		},
+		{
+			// and since then
+			inputJSONFilePath: "IMG_1234.HEIC.supplemental-metadata(1).json",
+			inputMeta:         mediaArchiveMetadata{Title: "IMG_1234.HEIC"},
+			expect:            "IMG_1234(1).HEIC",
+		},
+		{
+			// the number is part of the original name
+			inputJSONFilePath: "IMG_1234(1).JPG.json",
+			inputMeta:         mediaArchiveMetadata{Title: "IMG_1234(1).JPG"},
+			expect:            "IMG_1234(1).JPG",
+		},
+		{
+			inputJSONFilePath: "Sam & Kim's day.jpg.json",
+			inputMeta:         mediaArchiveMetadata{Title: "Sam & Kim's day.jpg"},
+			expect:            "Sam _ Kim_s day.jpg",
 		},
 	} {
 		if actual := fimp.determineMediaFilenameInArchive(test.inputJSONFilePath, test.inputMeta); actual != test.expect {

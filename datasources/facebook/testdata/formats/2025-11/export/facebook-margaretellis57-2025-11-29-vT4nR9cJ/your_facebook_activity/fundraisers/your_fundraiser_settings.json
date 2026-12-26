@@ -1,0 +1,21 @@
+{
+  "media": [],
+  "label_values": [
+    {
+      "label": "Placeholder label 1",
+      "value": "Made-up value 876"
+    },
+    {
+      "label": "Placeholder label 2",
+      "vec": [
+        {
+          "timestamp_value": 1608782429
+        },
+        {
+          "timestamp_value": 1445384971
+        }
+      ]
+    }
+  ],
+  "fbid": "9844055631520830"
+}

@@ -1,0 +1,42 @@
+{
+  "stories": [
+    {
+      "caption": "Good morning \u2600\ufe0f",
+      "taken_at": "2020-08-12T14:03:22+00:00",
+      "path": "stories/202008/3.jpg"
+    }
+  ],
+  "photos": [
+    {
+      "caption": "Two at the caf\u00e9",
+      "taken_at": "2019-08-12T14:03:22+00:00",
+      "location": "Boulder, Colorado",
+      "path": "photos/201908/1.jpg"
+    },
+    {
+      "caption": "Two at the caf\u00e9",
+      "taken_at": "2019-08-12T14:03:22+00:00",
+      "path": "photos/201908/2.jpg"
+    },
+    {
+      "caption": "",
+      "taken_at": "2018-08-12T14:03:22",
+      "path": "photos/201808/4.jpg"
+    }
+  ],
+  "videos": [
+    {
+      "caption": "Snow",
+      "taken_at": "2018-01-12T14:03:22+00:00",
+      "path": "videos/201801/5.mp4"
+    }
+  ],
+  "profile": [
+    {
+      "caption": "",
+      "taken_at": "2017-08-12T14:03:22+00:00",
+      "is_active_profile": true,
+      "path": "profile/201708/6.jpg"
+    }
+  ]
+}

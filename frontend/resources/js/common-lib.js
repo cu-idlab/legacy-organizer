@@ -1242,6 +1242,12 @@ function itemTimestampDisplay(item, endItem) {
 				result.dateTime = `${dt.year}`;
 				result.weekdayDate = `${dt.year}`;
 				result.dateWithWeekday = `${dt.year}`;
+			} else if (tf.minus(1).year > dt.year) {
+				// several years, like a decade
+				const years = `${dt.year}–${tf.minus(1).year}`;
+				result.dateTime = years;
+				result.weekdayDate = years;
+				result.dateWithWeekday = years;
 			}
 		}
 	} else {
@@ -1322,12 +1328,15 @@ function itemContentElement(item, opts) {
 				elem.innerHTML = DOMPurify.sanitize(marked.parse(text));
 			} else if (item.data_type.startsWith("text/html")) {
 				const iframe = document.createElement('iframe');
+				iframe.sandbox = ""; // a web page that someone saved must not be able to run scripts here
 				if (item.data_file) {
 					iframe.src = `/repo/${item.repo_id}/${item.data_file}`;
 				} else if (item.data_text) {
 					iframe.srcdoc = DOMPurify.sanitize(truncated);
 				}
 				elem.append(iframe);
+			} else {
+				elem.innerText = text; // spreadsheets as CSV, family trees, etc.
 			}
 		}
 
@@ -1592,6 +1601,15 @@ function itemContentElement(item, opts) {
 		else
 		{
 			const elem = noContentElem();
+			if (item.data_file && item.filename) {
+				// a document that browsers can't show can still be opened by another program
+				const link = document.createElement('a');
+				link.href = `/repo/${item.repo_id}/${item.data_file}`;
+				link.download = item.filename;
+				link.innerText = item.filename;
+				elem.replaceChildren(link);
+				return elem;
+			}
 			elem.innerText = "Unsupported format";
 			if (item.data_type) {
 				elem.innerText += ` (${item.data_type})`;

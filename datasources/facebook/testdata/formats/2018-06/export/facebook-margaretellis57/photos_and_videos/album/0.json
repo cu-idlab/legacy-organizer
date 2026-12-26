@@ -1,0 +1,11 @@
+{
+  "name": "Kitchen remodel",
+  "photos": [
+    {
+      "uri": "photos_and_videos/Lake_abc/1_n.jpg",
+      "creation_timestamp": 1514764700,
+      "description": "New stove"
+    }
+  ],
+  "description": "Before and after"
+}

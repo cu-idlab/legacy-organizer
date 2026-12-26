@@ -1,0 +1,32 @@
+[
+  {
+    "timestamp": 1245330500,
+    "media": [],
+    "label_values": [
+      {
+        "label": "Placeholder label 1",
+        "timestamp_value": 1415905023
+      },
+      {
+        "label": "Placeholder label 2",
+        "timestamp_value": 1718662055
+      }
+    ],
+    "fbid": "3002815969430310"
+  },
+  {
+    "timestamp": 1607168436,
+    "media": [],
+    "label_values": [
+      {
+        "label": "Placeholder label 1",
+        "timestamp_value": 1425186064
+      },
+      {
+        "label": "Placeholder label 2",
+        "timestamp_value": 1581618536
+      }
+    ],
+    "fbid": "5733670057538938"
+  }
+]

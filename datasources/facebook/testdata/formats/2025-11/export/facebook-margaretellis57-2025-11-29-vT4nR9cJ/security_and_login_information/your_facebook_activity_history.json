@@ -1,0 +1,30 @@
+{
+  "last_activity_v2": {
+    "last_activity_time": {
+      "Website": {
+        "activity_by_day": [
+          1495088813,
+          1363665115
+        ]
+      },
+      "Facebook app": {
+        "activity_by_day": [
+          1352642143,
+          1556666918
+        ]
+      },
+      "Android": {
+        "activity_by_day": [
+          1731440853,
+          1267648282
+        ]
+      },
+      "Facebook Messenger for Android": {
+        "activity_by_day": [
+          1268964986,
+          1364607369
+        ]
+      }
+    }
+  }
+}

@@ -8,6 +8,8 @@
 		<a class="picture" href="{{.View}}">{{if .Preview}}<img src="{{.Preview}}" alt="{{.Alt}}" loading="lazy">{{else}}<span class="blank">{{.Name}}</span>{{end}}</a>
 		{{- else if eq .Kind "video"}}
 		<video src="{{.Href}}" controls preload="none"{{with .Preview}} poster="{{.}}"{{end}} aria-label="{{.Alt}}"></video>
+		{{- else if eq .Kind "file"}}
+		<a class="picture" href="{{.Href}}"><span class="blank document">{{.Name}}</span></a>
 		{{- else}}
 		<audio src="{{.Href}}" controls preload="none" aria-label="{{.Alt}}"></audio>
 		{{- end}}
@@ -20,6 +22,7 @@
 					<dt>Name</dt><dd><a href="{{.Href}}">{{.Name}}</a> ({{.Size}})</dd>
 					<dt>From</dt><dd>{{.Sources}}</dd>
 					{{- with .People}}<dt>People</dt><dd>{{.}}</dd>{{end}}
+					{{- with .Folders}}<dt>Folder</dt><dd>{{range $i, $f := .}}{{if $i}}; {{end}}<a href="{{.Page}}">{{.Title}}</a>{{end}}</dd>{{end}}
 					{{- with .Albums}}<dt>Albums</dt><dd>{{range $i, $a := .}}{{if $i}}, {{end}}<a href="{{.Page}}">{{.Title}}</a>{{end}}</dd>{{end}}
 					{{- with .Moving}}<dt>Moving version</dt><dd><a href="{{.}}">Play it</a></dd>{{end}}
 					<dt>Where it is in this folder</dt><dd>{{.Location}}</dd>

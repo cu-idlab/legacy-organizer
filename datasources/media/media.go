@@ -356,6 +356,18 @@ func ItemClassByExtension(filename string) (timeline.Classification, bool) {
 	return timeline.Classification{}, false
 }
 
+// IsVideoExt returns true if ext is a known filename extension of videos. It must be lowercase and have the dot.
+func IsVideoExt(ext string) bool {
+	_, ok := videoExts[ext]
+	return ok
+}
+
+// IsAudioExt returns true if ext is a known filename extension of audio files. It must be lowercase and have the dot.
+func IsAudioExt(ext string) bool {
+	_, ok := audioExts[ext]
+	return ok
+}
+
 // Extensions used for file recognition.
 var (
 	imageExts = map[string]struct{}{

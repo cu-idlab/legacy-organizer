@@ -24,7 +24,10 @@
 
 <h2>What to know about it</h2>
 <ul>
-	<li>It only has what the companies above included in their downloads. They often leave things out.</li>
+	<li>What came from a company, like Google or Facebook, is only what that company included in its download. They often leave things out.</li>
+	{{- if $i.Folders}}
+	<li>Dates in the folders that were added often come from the name of a file or folder, so they are only as good as those names.</li>
+	{{- end}}
 	{{- if $i.NoDate}}
 	<li>{{many $i.NoDate "photo, video, or recording"}} had no date. {{if eq $i.NoDate 1}}It is{{else}}They are{{end}} under "No date".</li>
 	{{- end}}

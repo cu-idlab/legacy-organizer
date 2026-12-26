@@ -54,6 +54,7 @@ func (p *processor) pipeline(ctx context.Context, batch []*Graph) error {
 	// sqlite decide if ANALYZE is needed.
 	const optimizeFrequencyThreshold = 10000
 	p.rootGraphCount += len(batch)
+	atomic.AddInt64(p.ij.graphCount, int64(len(batch)))
 	if (p.rootGraphCount <= optimizeFrequencyThreshold && p.rootGraphCount%3500 < len(batch)) ||
 		(p.rootGraphCount > optimizeFrequencyThreshold && p.rootGraphCount%100000 < len(batch)) {
 		p.tl.optimizeDB(p.log.Named("optimizer"))
@@ -246,6 +247,7 @@ func (p *processor) downloadDataFilesInGraph(ctx context.Context, g *Graph, wg *
 			defer wg.Done()
 			if err := p.downloadItemData(ctx, g.Item); err != nil {
 				p.log.Error("failed downloading item's data", zap.Error(err))
+				p.ij.report.Problem(itemNameForReport(g.Item), "the file could not be copied")
 			}
 		}()
 	}
@@ -261,6 +263,21 @@ func (p *processor) downloadDataFilesInGraph(ctx context.Context, g *Graph, wg *
 	}
 
 	return nil
+}
+
+// itemNameForReport returns what to call the item in the import report.
+func itemNameForReport(it *Item) string {
+	switch {
+	case it == nil:
+		return "an entry"
+	case it.IntermediateLocation != "":
+		return it.IntermediateLocation
+	case it.Content.Filename != "":
+		return it.Content.Filename
+	case !it.Timestamp.IsZero():
+		return "an entry from " + it.Timestamp.Format(time.DateOnly)
+	}
+	return "an entry"
 }
 
 func (p *processor) downloadItemData(ctx context.Context, it *Item) error {
@@ -331,7 +348,7 @@ func (p *processor) downloadItemData(ctx context.Context, it *Item) error {
 			it.Content.MediaType = detectContentType(bufferedContent, it.Content.Filename)
 		}
 
-		if n < len(buf) && it.Content.isPlainTextOrMarkdown() {
+		if n < len(buf) && it.Content.isPlainTextOrMarkdown() && !it.Content.KeepAsFile {
 			// item's content is smaller than the buffer and is plaintext, so
 			// we can store this comfortably in the items table; move a string
 			// copy of it to the item and return
@@ -603,6 +620,7 @@ func (p *processor) phase2(ctx context.Context, batch []*Graph) error {
 	for _, g := range batch {
 		if err = p.processGraph(ctx, tx, g); err != nil {
 			p.log.Error("processing graph", zap.String("graph", g.String()), zap.Error(err))
+			p.ij.report.Problem(itemNameForReport(g.Item), "could not be saved")
 			g.err = err
 		}
 	}

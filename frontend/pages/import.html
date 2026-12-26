@@ -10,6 +10,9 @@
 					Import data
 				</h1>
 			</div>
+			<div class="col-auto">
+				<a href="/guide" class="btn">How to get your copies</a>
+			</div>
 		</div>
 	</div>
 </div>
@@ -66,6 +69,8 @@
 						</a>
 					</div>
 				</div>
+
+				<div id="import-notices"></div>
 
 				<div class="row row-cards">
 					<div class="space-y" id="file-imports-container">
@@ -391,6 +396,10 @@
 </div>
 
 
+
+<template id="tpl-import-notice">
+	<div class="alert alert-warning d-block" role="note"></div>
+</template>
 
 <template id="tpl-file-import-plan-dsgroup">
 	<div class="card accordion file-import-plan-dsgroup">

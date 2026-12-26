@@ -1,0 +1,40 @@
+{
+  "event_responses": {
+    "events_joined": [
+      {
+        "name": "Choir concert",
+        "start_timestamp": 1485729565,
+        "end_timestamp": 1491008355
+      },
+      {
+        "name": "Plant swap",
+        "start_timestamp": 1477836855,
+        "end_timestamp": 1596826914
+      }
+    ],
+    "events_declined": [
+      {
+        "name": "Summer picnic",
+        "start_timestamp": 1558628344,
+        "end_timestamp": 0
+      },
+      {
+        "name": "Choir concert",
+        "start_timestamp": 1359293200,
+        "end_timestamp": 1588616982
+      }
+    ],
+    "events_interested": [
+      {
+        "name": "Plant swap",
+        "start_timestamp": 1414580467,
+        "end_timestamp": 0
+      },
+      {
+        "name": "Summer picnic",
+        "start_timestamp": 1422347343,
+        "end_timestamp": 1480051259
+      }
+    ]
+  }
+}

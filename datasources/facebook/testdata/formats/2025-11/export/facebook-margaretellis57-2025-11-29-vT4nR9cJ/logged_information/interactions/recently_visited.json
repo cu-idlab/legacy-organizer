@@ -1,0 +1,37 @@
+{
+  "visited_things_v2": [
+    {
+      "name": "Made-up name 138",
+      "description": "Made-up description 736",
+      "entries": [
+        {
+          "timestamp": 1239924004,
+          "data": {
+            "name": "Made-up name 981",
+            "uri": "https://www.facebook.com/made-up-page-871/"
+          }
+        },
+        {
+          "timestamp": 1490044027,
+          "data": {
+            "name": "Made-up name 222",
+            "uri": "https://www.facebook.com/made-up-page-866/"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Made-up name 61",
+      "description": "Made-up description 540",
+      "entries": [
+        {
+          "timestamp": 1626365536,
+          "data": {
+            "name": "Made-up name 223",
+            "uri": "https://www.facebook.com/made-up-page-435/"
+          }
+        }
+      ]
+    }
+  ]
+}

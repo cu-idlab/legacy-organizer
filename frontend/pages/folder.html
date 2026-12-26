@@ -1,0 +1,107 @@
+<title>Add your own folder</title>
+
+<div class="page-header d-print-none">
+	<div class="container-xl">
+		<h1>Add a folder of your own</h1>
+	</div>
+</div>
+
+<div class="page-body">
+	<div class="container-xl fs-3">
+		<div class="col-lg-8">
+
+			<div id="folder-start">
+				<p>
+					This is for things that did not come from a company like Google or Facebook: scanned photos,
+					letters, home movies, recipes, or anything else you have saved. They are copied into your archive just as
+					they are, folder names included. Your own files are not moved or changed.
+				</p>
+				<form id="folder-choose">
+					<label class="form-label fs-3" for="folder-path">Which folder would you like to add?</label>
+					<div class="input-group input-group-lg">
+						<button type="button" class="btn" data-bs-toggle="modal" data-bs-target="#modal-own-folder">Browse&hellip;</button>
+						<input type="text" id="folder-path" class="form-control" placeholder="Choose a folder" required>
+					</div>
+					<p id="folder-choose-error" class="text-danger mt-2 mb-0" role="alert"></p>
+					<button type="submit" class="btn btn-primary btn-lg mt-3">Look inside</button>
+					<p class="text-secondary mt-2">Nothing is added until you have seen what is in it.</p>
+				</form>
+
+				<div id="folder-list" class="mt-5 d-none">
+					<h2 class="fs-2">Folders you have added</h2>
+					<ul></ul>
+					<p class="text-secondary">If you put more files in one of these later, add it again under the same name. Only what is new will be added.</p>
+				</div>
+			</div>
+
+			<div id="folder-review" class="d-none">
+				<h2 class="fs-1" tabindex="-1">Is this the right folder?</h2>
+				<p><code id="folder-review-path" class="fs-3 text-break"></code></p>
+
+				<div class="card mb-4">
+					<div class="card-body">
+						<h3 class="card-title fs-2">What will be added</h3>
+						<div id="folder-contents"></div>
+					</div>
+				</div>
+
+				<div id="folder-skipped" class="card mb-4 d-none">
+					<div class="card-body">
+						<h3 class="card-title fs-2">What will be left out</h3>
+						<div></div>
+					</div>
+				</div>
+
+				<form id="folder-add">
+					<label class="form-label fs-3" for="folder-name">What should this folder be called in your archive?</label>
+					<input type="text" id="folder-name" class="form-control form-control-lg" maxlength="80" required aria-describedby="folder-name-hint">
+					<p id="folder-name-hint" class="text-secondary mt-2 mb-0">
+						A name with a year or a place, like &ldquo;Mom&rsquo;s photos from Ohio, 1962&rdquo;, helps the people who look at it later.
+						When a photo has no date of its own, a year in the name of its folder is used.
+					</p>
+					<p id="folder-same-name" class="mt-2 mb-0 d-none"></p>
+					<p id="folder-add-error" class="text-danger mt-2 mb-0" role="alert"></p>
+					<div class="btn-list mt-3">
+						<button type="submit" class="btn btn-primary btn-lg">Add this folder</button>
+						<button type="button" id="folder-back" class="btn btn-lg">Choose a different one</button>
+					</div>
+				</form>
+			</div>
+
+			<div id="folder-progress" class="d-none">
+				<p id="folder-message" class="fs-2" role="status"></p>
+				<div class="progress progress-lg mb-3">
+					<div id="folder-bar" class="progress-bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"></div>
+				</div>
+				<p>You can use other pages while this is working. If the folder is on a USB drive, please leave it plugged in.</p>
+				<button type="button" id="folder-cancel" class="btn">Cancel</button>
+			</div>
+
+			<div id="folder-done" class="d-none">
+				<h2 class="fs-1" tabindex="-1"></h2>
+				<div id="folder-result"></div>
+				<div class="btn-list mt-4">
+					<a href="/items?data_source=personal_folder" class="btn btn-primary btn-lg">See what was added</a>
+					<button type="button" id="folder-again" class="btn btn-lg">Add another folder</button>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</div>
+
+<div id="modal-own-folder" class="modal modal-blur fade" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-scrollable" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">Choose the folder to add</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body"></div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-link link-secondary" data-bs-dismiss="modal">Cancel</button>
+				<button type="button" id="select-own-folder" class="btn btn-primary ms-auto" data-bs-dismiss="modal">Use this folder</button>
+			</div>
+		</div>
+	</div>
+</div>

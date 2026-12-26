@@ -1,0 +1,24 @@
+{
+  "people_interactions_v2": [
+    {
+      "name": "Made-up name 803",
+      "description": "Made-up description 329",
+      "entries": [
+        {
+          "timestamp": 1541464863,
+          "data": {
+            "name": "Made-up name 806",
+            "uri": "https://www.facebook.com/made-up-page-268/"
+          }
+        },
+        {
+          "timestamp": 1480259743,
+          "data": {
+            "name": "Made-up name 723",
+            "uri": "https://www.facebook.com/made-up-page-65/"
+          }
+        }
+      ]
+    }
+  ]
+}

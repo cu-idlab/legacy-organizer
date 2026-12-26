@@ -1,0 +1,24 @@
+[
+  {
+    "timestamp": 1588522530,
+    "media": [],
+    "label_values": [
+      {
+        "label": "Placeholder label 1",
+        "value": "Made-up value 871"
+      }
+    ],
+    "fbid": "8150953361150703"
+  },
+  {
+    "timestamp": 1305625867,
+    "media": [],
+    "label_values": [
+      {
+        "label": "Placeholder label 1",
+        "value": "Made-up value 959"
+      }
+    ],
+    "fbid": "8247712518634426"
+  }
+]

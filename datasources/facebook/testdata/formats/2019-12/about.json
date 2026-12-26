@@ -1,0 +1,9 @@
+{
+	"about": "Made up, following published descriptions of the format; not from a real export. Posts are in posts/your_posts_1.json, which is only a list, and conversations have moved to messages/inbox.",
+	"import": [
+		"facebook-margaretellis57"
+	],
+	"options": {
+		"username": "margaretellis57"
+	}
+}

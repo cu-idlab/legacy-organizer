@@ -1,0 +1,21 @@
+{
+  "media": [],
+  "label_values": [
+    {
+      "label": "Placeholder label 1",
+      "vec": [
+        {
+          "value": "Made-up value 273"
+        },
+        {
+          "value": "Made-up value 413"
+        }
+      ]
+    },
+    {
+      "label": "Placeholder label 2",
+      "value": "Made-up value 747"
+    }
+  ],
+  "fbid": "1174111322751718"
+}

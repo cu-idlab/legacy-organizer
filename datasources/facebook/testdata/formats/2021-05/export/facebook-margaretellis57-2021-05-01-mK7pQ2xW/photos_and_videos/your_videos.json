@@ -1,0 +1,23 @@
+{
+  "videos": [
+    {
+      "uri": "photos_and_videos/videos/60218_73920185643_1187_n.mp4",
+      "creation_timestamp": 1269103945,
+      "media_metadata": {
+        "video_metadata": {
+          "exif_data": [
+            {
+              "upload_ip": "203.0.113.150",
+              "upload_timestamp": 0
+            }
+          ]
+        }
+      },
+      "thumbnail": {
+        "uri": "photos_and_videos/videos/60218_73920185643_1187_n.mp4"
+      },
+      "title": "Made-up title 43",
+      "description": "Does anyone still have the lake photos?"
+    }
+  ]
+}

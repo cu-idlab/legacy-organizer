@@ -1,0 +1,40 @@
+== facebook-margaretellis57
+
+media | 2018-07-04 17:04:00 | file 1.jpg (not here) | at photos_and_videos/LakeHouse_abc123/1.jpg | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis, gender=female, birth_place=Madison, Wisconsin, birth_date=1957-04-09, email_address=margaret.ellis@example.com, email_address=rosie1957@example.com) | Description="The porch before we painted it"
+    -> in_collection: collection | "Lake House" | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis, gender=female, birth_place=Madison, Wisconsin, birth_date=1957-04-09, email_address=margaret.ellis@example.com, email_address=rosie1957@example.com) | Description="Summers by the lake"
+
+media | 2018-07-04 17:05:00 | file 2.jpg (not here) | at photos_and_videos/LakeHouse_abc123/2.jpg | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis, gender=female, birth_place=Madison, Wisconsin, birth_date=1957-04-09, email_address=margaret.ellis@example.com, email_address=rosie1957@example.com)
+    -> in_collection: collection | "Lake House" | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis, gender=female, birth_place=Madison, Wisconsin, birth_date=1957-04-09, email_address=margaret.ellis@example.com, email_address=rosie1957@example.com) | Description="Summers by the lake"
+
+media | file 1.jpg of 160 bytes | at photos_and_videos/LakeHouse_abc123/1.jpg | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis, gender=female, birth_place=Madison, Wisconsin, birth_date=1957-04-09, email_address=margaret.ellis@example.com, email_address=rosie1957@example.com)
+
+message | 2018-12-25 04:59:00 | file 3.jpg (not here) | at messages/inbox/RosaEllis_xYz/photos/3.jpg | by Rosa Ellis (facebook_name=Rosa Ellis)
+    -> sent: Margaret Ellis (facebook_name=Margaret Ellis)
+
+message | 2019-05-20 23:30:00 | "Dinner at 7?\nBring the pie" | by Margaret Ellis (facebook_name=Margaret Ellis)
+    -> sent: Rosa Ellis (facebook_name=Rosa Ellis)
+    <- reacted 👍: Rosa Ellis (facebook_name=Rosa Ellis)
+
+message | 2019-05-20 23:31:00 | "ok" | by Rosa Ellis (facebook_name=Rosa Ellis)
+    -> sent: Margaret Ellis (facebook_name=Margaret Ellis)
+
+message | 2019-05-20 23:31:00 | "ok" | by Rosa Ellis (facebook_name=Rosa Ellis)
+    -> sent: Margaret Ellis (facebook_name=Margaret Ellis)
+
+message | file 3.jpg of 160 bytes | at messages/inbox/RosaEllis_xYz/photos/3.jpg
+
+social | 2018-01-15 05:20:00 | "Snow again!" | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis, gender=female, birth_place=Madison, Wisconsin, birth_date=1957-04-09, email_address=margaret.ellis@example.com, email_address=rosie1957@example.com)
+
+social | 2018-07-04 17:05:00 | "" | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis, gender=female, birth_place=Madison, Wisconsin, birth_date=1957-04-09, email_address=margaret.ellis@example.com, email_address=rosie1957@example.com) | Title="Margaret Ellis added 2 new photos."
+    -> attachment: social | 2018-07-04 17:05:00 | file 1.jpg (not here) | at photos_and_videos/LakeHouse_abc123/1.jpg | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis, gender=female, birth_place=Madison, Wisconsin, birth_date=1957-04-09, email_address=margaret.ellis@example.com, email_address=rosie1957@example.com)
+    -> attachment: social | 2018-07-04 17:05:00 | file 2.jpg (not here) | at photos_and_videos/LakeHouse_abc123/2.jpg | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis, gender=female, birth_place=Madison, Wisconsin, birth_date=1957-04-09, email_address=margaret.ellis@example.com, email_address=rosie1957@example.com)
+
+social | 2019-05-24 14:29:00 | "The recipe I told you about\n\nRosa, this is for you & Bob ❤️" | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis, gender=female, birth_place=Madison, Wisconsin, birth_date=1957-04-09, email_address=margaret.ellis@example.com, email_address=rosie1957@example.com) | Title="Margaret Ellis shared a link."
+    -> attachment: location | 2019-05-24 14:29:00 | "https://example.com/pie" | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis, gender=female, birth_place=Madison, Wisconsin, birth_date=1957-04-09, email_address=margaret.ellis@example.com, email_address=rosie1957@example.com) | URL="https://example.com/pie"
+
+REPORT: Some of this could not be read, so keep the original export:
+• dates and times in facebook-margaretellis57: this export doesn't say which time zone its times are in, so some may be an hour off because of daylight saving time
+• facebook-margaretellis57: a photo or video that it mentions isn't there; if the export has more parts, import those too
+
+Not brought in from facebook-margaretellis57, because this app doesn't read it yet: comments (1 file).
+

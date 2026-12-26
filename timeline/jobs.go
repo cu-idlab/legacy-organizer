@@ -528,8 +528,12 @@ func (tl *Timeline) runJob(row Job) error {
 		}
 
 		if newState == JobSucceeded {
-			// clear message and checkpoint in the DB if job succeeds
-			job.Message("")
+			// clear checkpoint in the DB if job succeeds, and the message too, unless the job
+			// has something left to say
+			job.mu.Lock()
+			resultMessage := job.resultMessage
+			job.mu.Unlock()
+			job.Message(resultMessage)
 			if err = job.sync(tx, nil); err != nil {
 				logger.Error("clearing job checkpoint and message from successful job", zap.Error(err))
 			}
@@ -613,6 +617,7 @@ type ActiveJob struct {
 	currentProgress   *int
 	currentTotal      *int
 	currentMessage    *string // nil => unchanged, "" => clear
+	resultMessage     string  // the message to leave when the job has succeeded
 	currentCheckpoint any
 	lastCheckpoint    *time.Time // when last checkpoint was created (may be more recent than last DB sync, which is throttled)
 	lastSync          time.Time  // last DB update
@@ -751,6 +756,14 @@ func (j *ActiveJob) Message(message string) {
 		j.currentMessage = &message
 	}
 	j.flushProgress(nil)
+	j.mu.Unlock()
+}
+
+// ResultMessage sets the message that remains after the job succeeds. Otherwise
+// a job that succeeds has none.
+func (j *ActiveJob) ResultMessage(message string) {
+	j.mu.Lock()
+	j.resultMessage = message
 	j.mu.Unlock()
 }
 

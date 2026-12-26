@@ -1,0 +1,35 @@
+{
+  "participants": [
+    {
+      "name": "Rosa Ellis"
+    },
+    {
+      "name": "Margaret Ellis"
+    }
+  ],
+  "messages": [
+    {
+      "sender_name": "Rosa Ellis",
+      "timestamp_ms": 1685780528718,
+      "photos": [
+        {
+          "uri": "your_facebook_activity/messages/photos/490218374651029.png",
+          "creation_timestamp": 1685780528
+        }
+      ],
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "Margaret Ellis",
+      "timestamp_ms": 1637546374121,
+      "content": "A day at the caf\u00c3\u00a9 with Jos\u00c3\u00a9 \u00f0\u009f\u0098\u0080",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    }
+  ],
+  "title": "Rosa Ellis",
+  "is_still_participant": true,
+  "thread_path": "inbox/rosaellis_104729583610482957",
+  "magic_words": []
+}

@@ -1,0 +1,13 @@
+== iCloud Photos Part 2 of 2(1)
+
+media | 2020-12-12 08:11:00 | file IMG_1.JPG of 159 bytes | at Photos/IMG_1.JPG | by  (entity 1) | iCloud file checksum="abc"
+
+media | file IMG_1.JPG of 159 bytes | at Photos/IMG_1.JPG | by  (entity 1)
+    -> in_collection 0: collection | "Lake" | by  (entity 1)
+
+media | file IMG_3.JPG of 160 bytes | at Photos/IMG_3.JPG | by  (entity 1)
+
+REPORT: Some of this could not be read, so keep the original export:
+• Albums/Lake.csv in iCloud Photos Part 2 of 2(1): a photo or video in this album isn't in the same part of the export, so it was left out of the album
+• iCloud Photos Part 2 of 2(1): a photo or video that it mentions isn't there; if the export has more parts, import those too
+

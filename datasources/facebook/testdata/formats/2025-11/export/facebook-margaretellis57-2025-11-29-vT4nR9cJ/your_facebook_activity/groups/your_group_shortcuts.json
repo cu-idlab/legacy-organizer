@@ -1,0 +1,66 @@
+[
+  {
+    "timestamp": 1703547733,
+    "media": [],
+    "label_values": [
+      {
+        "label": "Placeholder label 1",
+        "vec": [
+          {
+            "value": "Made-up value 174"
+          },
+          {
+            "value": "Made-up value 522"
+          }
+        ]
+      },
+      {
+        "dict": [
+          {
+            "dict": [
+              {
+                "label": "Placeholder label 1",
+                "value": "Made-up value 32"
+              }
+            ],
+            "title": "Margaret Ellis posted in Riverside Garden Club."
+          }
+        ],
+        "title": "Margaret Ellis posted in Riverside Garden Club."
+      }
+    ],
+    "fbid": "6362539619847868"
+  },
+  {
+    "timestamp": 1642293886,
+    "media": [],
+    "label_values": [
+      {
+        "label": "Placeholder label 1",
+        "vec": [
+          {
+            "value": "Made-up value 950"
+          },
+          {
+            "value": "Made-up value 835"
+          }
+        ]
+      },
+      {
+        "dict": [
+          {
+            "dict": [
+              {
+                "label": "Placeholder label 1",
+                "value": "Made-up value 11"
+              }
+            ],
+            "title": "Margaret Ellis posted in Riverside Garden Club."
+          }
+        ],
+        "title": "Margaret Ellis posted in Riverside Garden Club."
+      }
+    ],
+    "fbid": "2408949387229285"
+  }
+]

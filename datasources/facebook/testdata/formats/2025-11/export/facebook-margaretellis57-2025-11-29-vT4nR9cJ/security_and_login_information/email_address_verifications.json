@@ -1,0 +1,9 @@
+{
+  "contact_verifications_v2": [
+    {
+      "contact": "margaret.ellis@example.com",
+      "contact_type": 1,
+      "verification_time": 1618492147
+    }
+  ]
+}

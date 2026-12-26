@@ -1,0 +1,24 @@
+{
+  "media": [],
+  "label_values": [
+    {
+      "label": "Placeholder label 1",
+      "dict": [
+        {
+          "label": "Placeholder label 1",
+          "dict": [
+            {
+              "label": "Placeholder label 1",
+              "value": "Made-up value 540"
+            },
+            {
+              "label": "Placeholder label 2",
+              "timestamp_value": 1401467252
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fbid": "6525369725636894"
+}

@@ -108,6 +108,18 @@ const app = {
 	HandoffResult(repo_id, job_id) {
 		return post("/api/handoff-result", { repo_id, job_id });
 	},
+	PersonalFolders(repo_id) {
+		return post("/api/personal-folders", { repo_id });
+	},
+	CheckPersonalFolder(repo_id, path) {
+		return post("/api/check-personal-folder", { repo_id, path });
+	},
+	AddPersonalFolder(repo_id, path, name) {
+		return post("/api/add-personal-folder", { repo_id, path, name });
+	},
+	PersonalFolderResult(repo_id, job_id) {
+		return post("/api/personal-folder-result", { repo_id, job_id });
+	},
 	ChangeSettings(settings) {
 		return post("/api/change-settings", settings);
 	},

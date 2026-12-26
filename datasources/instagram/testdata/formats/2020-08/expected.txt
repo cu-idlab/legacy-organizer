@@ -1,0 +1,30 @@
+== margaretellis57_20200820
+
+message | 2019-08-13 14:00:22 | "❤️" | at messages.json | by rosa.ellis (instagram_username=rosa.ellis)
+    -> sent: Margaret Ellis (instagram_username=margaretellis57, gender=female, phone_number=+15555550123, email_address=margaret.ellis@example.com, instagram_bio=Tomatoes & café, birth_date=1957-04-09)
+
+message | 2019-08-13 14:01:22 | "https://example.com/photo.jpg" | at messages.json | by rosa.ellis (instagram_username=rosa.ellis)
+    -> sent: Margaret Ellis (instagram_username=margaretellis57, gender=female, phone_number=+15555550123, email_address=margaret.ellis@example.com, instagram_bio=Tomatoes & café, birth_date=1957-04-09)
+    <- reacted ❤: Margaret Ellis (instagram_username=margaretellis57, gender=female, phone_number=+15555550123, email_address=margaret.ellis@example.com, instagram_bio=Tomatoes & café, birth_date=1957-04-09)
+
+message | 2019-08-13 14:03:22 | "See you at the café? ☕" | at messages.json | by Margaret Ellis (instagram_username=margaretellis57, gender=female, phone_number=+15555550123, email_address=margaret.ellis@example.com, instagram_bio=Tomatoes & café, birth_date=1957-04-09)
+    -> sent: rosa.ellis (instagram_username=rosa.ellis)
+
+social | 2017-08-12 14:03:22 | file 6.jpg of 160 bytes | at profile/201708/6.jpg | by Margaret Ellis (instagram_username=margaretellis57, gender=female, phone_number=+15555550123, email_address=margaret.ellis@example.com, instagram_bio=Tomatoes & café, birth_date=1957-04-09)
+
+social | 2018-01-12 14:03:22 | "Snow" | at media.json | by Margaret Ellis (instagram_username=margaretellis57, gender=female, phone_number=+15555550123, email_address=margaret.ellis@example.com, instagram_bio=Tomatoes & café, birth_date=1957-04-09)
+    -> attachment: social | 2018-01-12 14:03:22 | file 5.mp4 of 24 bytes | at videos/201801/5.mp4 | by Margaret Ellis (instagram_username=margaretellis57, gender=female, phone_number=+15555550123, email_address=margaret.ellis@example.com, instagram_bio=Tomatoes & café, birth_date=1957-04-09)
+
+social | 2018-08-12 14:03:22 | file 4.jpg of 160 bytes | at photos/201808/4.jpg | by Margaret Ellis (instagram_username=margaretellis57, gender=female, phone_number=+15555550123, email_address=margaret.ellis@example.com, instagram_bio=Tomatoes & café, birth_date=1957-04-09)
+
+social | 2019-08-12 14:03:22 | "Two at the café" | at media.json | by Margaret Ellis (instagram_username=margaretellis57, gender=female, phone_number=+15555550123, email_address=margaret.ellis@example.com, instagram_bio=Tomatoes & café, birth_date=1957-04-09)
+    -> attachment: social | 2019-08-12 14:03:22 | file 1.jpg of 159 bytes | at photos/201908/1.jpg | by Margaret Ellis (instagram_username=margaretellis57, gender=female, phone_number=+15555550123, email_address=margaret.ellis@example.com, instagram_bio=Tomatoes & café, birth_date=1957-04-09)
+    -> attachment: social | 2019-08-12 14:03:22 | file 2.jpg of 160 bytes | at photos/201908/2.jpg | by Margaret Ellis (instagram_username=margaretellis57, gender=female, phone_number=+15555550123, email_address=margaret.ellis@example.com, instagram_bio=Tomatoes & café, birth_date=1957-04-09)
+
+social | 2020-08-12 14:03:22 | file 3.jpg of 160 bytes | at stories/202008/3.jpg | by Margaret Ellis (instagram_username=margaretellis57, gender=female, phone_number=+15555550123, email_address=margaret.ellis@example.com, instagram_bio=Tomatoes & café, birth_date=1957-04-09) | Caption="Good morning ☀️"
+
+REPORT: Some of this could not be read, so keep the original export:
+• messages.json in margaretellis57_20200820: a photo, video, or voice message is only a link in this export, which may no longer work
+
+Not brought in from margaretellis57_20200820, because this app doesn't read it yet: comments (1 file), likes (1 file).
+

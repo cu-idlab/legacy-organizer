@@ -1,0 +1,41 @@
+{
+  "profile_v2": {
+    "name": {
+      "full_name": "Margaret Ellis",
+      "first_name": "Margaret",
+      "middle_name": "June",
+      "last_name": "Ellis"
+    },
+    "emails": {
+      "emails": [
+        "margaret.ellis@example.com"
+      ],
+      "previous_emails": [],
+      "pending_emails": [],
+      "ad_account_emails": []
+    },
+    "birthday": {
+      "year": 1957,
+      "month": 4,
+      "day": 9
+    },
+    "gender": {
+      "custom_genders": [
+        "Woman"
+      ],
+      "pronoun": "FEMALE"
+    },
+    "previous_names": [],
+    "other_names": [],
+    "education_experiences": [],
+    "work_experiences": [],
+    "websites": [],
+    "phone_numbers": [],
+    "registration_timestamp": 1230768000,
+    "profile_uri": "https://www.facebook.com/made-up-page-113/",
+    "intro_bio": {
+      "name": "Retired teacher and/or gardener",
+      "timestamp": 1632390020
+    }
+  }
+}

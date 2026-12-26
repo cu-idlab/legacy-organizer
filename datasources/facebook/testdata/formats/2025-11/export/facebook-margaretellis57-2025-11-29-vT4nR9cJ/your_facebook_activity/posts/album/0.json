@@ -1,0 +1,37 @@
+{
+  "name": "Kitchen remodel",
+  "photos": [
+    {
+      "uri": "your_facebook_activity/posts/media/Kitchenremodel_571920364815/490218374651029.png",
+      "creation_timestamp": 1669635162,
+      "media_metadata": {
+        "photo_metadata": {
+          "exif_data": [
+            {
+              "upload_ip": "203.0.113.176",
+              "taken_timestamp": 1669629762
+            }
+          ]
+        }
+      },
+      "title": "Kitchen remodel"
+    }
+  ],
+  "cover_photo": {
+    "uri": "your_facebook_activity/posts/media/Kitchenremodel_571920364815/490218374651029.png",
+    "creation_timestamp": 1680473562,
+    "media_metadata": {
+      "photo_metadata": {
+        "exif_data": [
+          {
+            "upload_ip": "203.0.113.158",
+            "taken_timestamp": 1680468162
+          }
+        ]
+      }
+    },
+    "title": "Kitchen remodel"
+  },
+  "last_modified_timestamp": 1628205300,
+  "description": "Made-up description 791"
+}

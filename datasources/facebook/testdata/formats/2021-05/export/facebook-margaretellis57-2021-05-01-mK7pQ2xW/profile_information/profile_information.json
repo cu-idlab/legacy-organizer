@@ -1,0 +1,153 @@
+{
+  "profile": {
+    "name": {
+      "full_name": "Margaret Ellis",
+      "first_name": "Margaret",
+      "middle_name": "June",
+      "last_name": "Ellis"
+    },
+    "emails": {
+      "emails": [
+        "margaret.ellis@example.com",
+        "mellis57@example.org"
+      ],
+      "previous_emails": [
+        "margaret.ellis@example.com"
+      ],
+      "pending_emails": [],
+      "ad_account_emails": []
+    },
+    "birthday": {
+      "year": 1957,
+      "month": 4,
+      "day": 9
+    },
+    "gender": {
+      "custom_genders": [
+        "Woman"
+      ],
+      "pronoun": "FEMALE"
+    },
+    "previous_names": [],
+    "other_names": [],
+    "current_city": {
+      "name": "Fairhaven, Colorado",
+      "timestamp": 0
+    },
+    "hometown": {
+      "name": "Fairhaven, Colorado",
+      "timestamp": 0
+    },
+    "relationship": {
+      "status": "Widowed",
+      "timestamp": 1415514915
+    },
+    "family_members": [
+      {
+        "name": "Rosa Ellis",
+        "relation": "Daughter",
+        "timestamp": 1310168602
+      },
+      {
+        "name": "Jos\u00c3\u00a9 \u00c3\u0081lvarez",
+        "relation": "Brother",
+        "timestamp": 1492432876
+      }
+    ],
+    "education_experiences": [
+      {
+        "name": "Prairie State College",
+        "start_timestamp": 1244016644,
+        "end_timestamp": 1377481028,
+        "graduated": false,
+        "concentrations": [],
+        "school_type": "College",
+        "timestamp": 1589934021
+      },
+      {
+        "name": "Prairie State College",
+        "graduated": true,
+        "concentrations": [],
+        "school_type": "College",
+        "timestamp": 1559130592
+      }
+    ],
+    "work_experiences": [
+      {
+        "employer": "Millbrook Elementary",
+        "title": "Teacher",
+        "description": "Made-up description 424",
+        "start_timestamp": 1299399877,
+        "end_timestamp": 1495834938,
+        "timestamp": 1611346954
+      },
+      {
+        "employer": "Millbrook Elementary",
+        "title": "Teacher",
+        "description": "Made-up description 200",
+        "start_timestamp": 1276902415,
+        "end_timestamp": 1435592324,
+        "timestamp": 1407646020
+      }
+    ],
+    "languages": [
+      {
+        "name": "English",
+        "timestamp": 0
+      }
+    ],
+    "interested_in": [
+      "MALE",
+      "FEMALE"
+    ],
+    "blood_info": {
+      "blood_donor_status": "Unregistered"
+    },
+    "websites": [
+      {
+        "address": "https://example.com/margaret"
+      }
+    ],
+    "phone_numbers": [],
+    "pages": [
+      {
+        "name": "Prairie Radio Hour",
+        "pages": [
+          "Maple Street Bakery",
+          "Lakeside Public Library"
+        ],
+        "timestamps": [
+          0,
+          0
+        ]
+      },
+      {
+        "name": "Prairie Radio Hour",
+        "pages": [
+          "Maple Street Bakery",
+          "Lakeside Public Library"
+        ],
+        "timestamps": [
+          0,
+          0
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "name": "Class of 1975 Reunion",
+        "timestamp": 1339865913
+      },
+      {
+        "name": "Riverside Garden Club",
+        "timestamp": 1443654880
+      }
+    ],
+    "registration_timestamp": 1230768000,
+    "profile_uri": "https://www.facebook.com/made-up-page-754/",
+    "intro_bio": {
+      "name": "Retired teacher and/or gardener",
+      "timestamp": 1308051796
+    }
+  }
+}

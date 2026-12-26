@@ -464,6 +464,16 @@ func (f *handoffFile) folderAndName() (string, string) {
 		name += path.Ext(f.repoPath)
 	}
 
+	// folders that someone put together stay the way they are, whatever else a file is a part of
+	for _, item := range f.items {
+		if item.folder != "" {
+			if item.filename != "" {
+				name = item.filename
+			}
+			return handoffFoldersDir + "/" + handoffSafePath(item.folder), name
+		}
+	}
+
 	year := handoffNoDateDir
 	if !it.time.IsZero() {
 		year = fmt.Sprintf("%04d", it.time.Year())
@@ -478,6 +488,24 @@ func (f *handoffFile) folderAndName() (string, string) {
 		return handoffPhotosDir + "/" + year, name
 	}
 	return handoffDocumentsDir + "/" + year, name
+}
+
+// handoffSafePath makes a path of folders which is allowed on all common file systems.
+func handoffSafePath(folder string) string {
+	// if there isn't room for all of it, files go in the last folder for which there is
+	const maxPartLen, maxLen = 50, 110
+	var safe string
+	for part := range strings.SplitSeq(folder, "/") {
+		if runes := []rune(part); len(runes) > maxPartLen {
+			part = string(runes[:maxPartLen])
+		}
+		next := path.Join(safe, handoffSafeName(part, "Folder"))
+		if safe != "" && len(next) > maxLen {
+			break
+		}
+		safe = next
+	}
+	return safe
 }
 
 // handoffSafeName makes a name which is allowed on all common file systems.

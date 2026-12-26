@@ -1,0 +1,21 @@
+{
+  "admin_records_v2": [
+    {
+      "event": "Name change",
+      "session": {
+        "created_timestamp": 1286983853,
+        "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+        "datr_cookie": "ZkTSTK6xgXJ2Yk6YwvFCKu2y"
+      }
+    },
+    {
+      "event": "Email added",
+      "session": {
+        "created_timestamp": 1240361524,
+        "ip_address": "203.0.113.197",
+        "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+        "datr_cookie": "AUh-UwMaxY7Ysh3SsKaT9YCy"
+      }
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# the tests compare these exactly
+datasources/*/testdata/formats/** -text

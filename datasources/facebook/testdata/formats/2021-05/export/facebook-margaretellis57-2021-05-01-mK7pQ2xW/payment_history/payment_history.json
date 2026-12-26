@@ -1,0 +1,17 @@
+{
+  "payments": {
+    "preferred_currency": "USD",
+    "payments": [
+      {
+        "created_timestamp": 1288452580,
+        "amount": "25.00",
+        "currency": "USD",
+        "sender": "Margaret Ellis",
+        "receiver": "Rosa Ellis",
+        "type": "Payment",
+        "status": "Completed",
+        "payment_method": "Card"
+      }
+    ]
+  }
+}

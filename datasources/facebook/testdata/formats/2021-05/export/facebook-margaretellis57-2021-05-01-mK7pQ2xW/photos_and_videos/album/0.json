@@ -1,0 +1,52 @@
+{
+  "name": "Kitchen remodel",
+  "photos": [
+    {
+      "uri": "photos_and_videos/CoverPhotos_d6fj4mzsxt/81734_40291837465_5521_n.png",
+      "creation_timestamp": 1559612405,
+      "media_metadata": {
+        "photo_metadata": {
+          "exif_data": [
+            {
+              "upload_ip": "203.0.113.113",
+              "taken_timestamp": 1559607005
+            }
+          ]
+        }
+      },
+      "title": "Kitchen remodel"
+    },
+    {
+      "uri": "photos_and_videos/CoverPhotos_d6fj4mzsxt/81734_40291837465_5521_n.png",
+      "creation_timestamp": 1422857876,
+      "media_metadata": {
+        "photo_metadata": {
+          "exif_data": [
+            {
+              "upload_ip": "203.0.113.127",
+              "taken_timestamp": 1422852476
+            }
+          ]
+        }
+      },
+      "title": "Kitchen remodel"
+    }
+  ],
+  "cover_photo": {
+    "uri": "photos_and_videos/CoverPhotos_d6fj4mzsxt/81734_40291837465_5521_n.png",
+    "creation_timestamp": 1492689590,
+    "media_metadata": {
+      "photo_metadata": {
+        "exif_data": [
+          {
+            "upload_ip": "203.0.113.250",
+            "taken_timestamp": 1492684190
+          }
+        ]
+      }
+    },
+    "title": "Kitchen remodel"
+  },
+  "last_modified_timestamp": 1521495631,
+  "description": "Made-up description 621"
+}

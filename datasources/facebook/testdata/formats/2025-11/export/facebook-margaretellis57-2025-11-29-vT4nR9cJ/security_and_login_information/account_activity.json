@@ -1,0 +1,28 @@
+{
+  "account_activity_v2": [
+    {
+      "action": "Login",
+      "timestamp": 1283924418,
+      "ip_address": "203.0.113.5",
+      "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+      "datr_cookie": "cZ52uFbLCe4osord8Z4VLnT5",
+      "city": "Fairhaven",
+      "region": "Colorado",
+      "country": "US",
+      "site_name": "www.facebook.com",
+      "port": 11447
+    },
+    {
+      "action": "Session updated",
+      "timestamp": 1424464903,
+      "ip_address": "203.0.113.123",
+      "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+      "datr_cookie": "or24c9TuD8mgnD8iuh_cEGxh",
+      "city": "Fairhaven",
+      "region": "Colorado",
+      "country": "US",
+      "site_name": "www.facebook.com",
+      "port": 48205
+    }
+  ]
+}

@@ -21,6 +21,7 @@ package timeline
 import (
 	"context"
 	"encoding/json"
+	"path/filepath"
 	"runtime/debug"
 	"sync/atomic"
 
@@ -119,8 +120,12 @@ func (p processor) process(ctx context.Context, dirEntry DirEntry, dsCheckpoint 
 	wg, graphs := p.beginProcessing(ctx, p.ij.ProcessingOptions, false, done)
 	params.Pipeline = graphs
 
+	params.Report = p.ij.report
+	params.Report.SetSource(dirEntry)
+	countBefore := atomic.LoadInt64(p.ij.graphCount)
+
 	// even if we estimated size above, use a fresh file importer to avoid any potentially reused state (TODO: necessary?)
-	err = p.ds.NewFileImporter().FileImport(ctx, dirEntry, params)
+	err = p.fileImport(ctx, dirEntry, params)
 	// handle error in a little bit (see below)
 
 	// sending on the pipeline must be complete by now; signal to workers to exit
@@ -131,7 +136,28 @@ func (p processor) process(ctx context.Context, dirEntry DirEntry, dsCheckpoint 
 	// wait for all processing workers to complete
 	wg.Wait()
 
+	// an import that finds nothing looks just like one that worked
+	if err == nil && atomic.LoadInt64(p.ij.graphCount) == countBefore {
+		params.Report.Problem(filepath.Base(dirEntry.FullPath()), "nothing in it could be brought in")
+	}
+
 	return err
+}
+
+// fileImport runs the data source's importer. If it panics, which unexpected input can
+// cause, the import continues with the next file, but the report says so; otherwise it
+// would appear to have succeeded.
+func (p processor) fileImport(ctx context.Context, dirEntry DirEntry, params ImportParams) (err error) {
+	defer func() {
+		if r := recover(); r != nil {
+			p.log.Error("panic",
+				zap.Any("error", r),
+				zap.String("stack", string(debug.Stack())))
+			params.Report.Problem(filepath.Base(dirEntry.FullPath()),
+				"something in it made the import of it stop, so not everything was brought in")
+		}
+	}()
+	return p.ds.NewFileImporter().FileImport(ctx, dirEntry, params)
 }
 
 // ProcessingOptions configures how item processing is carried out.

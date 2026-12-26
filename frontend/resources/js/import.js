@@ -111,7 +111,14 @@ on('shown.bs.modal', '#modal-plan-loading', async event => {
 
 	console.log("IMPORT PLAN:", plan);
 
+	const notices = plan?.notices || [];
+
 	if (!plan?.files?.length) {
+		// if we know what this is and why it can't be imported, then general tips only distract
+		if (notices.length) {
+			showImportError("This can't be imported", notices.join("\n\n"));
+			return;
+		}
 		const tips = [
 			"Some data is only recognized when all its files are together, so try selecting the whole folder instead of a single file. (For example, Apple Messages needs its Attachments folder next to chat.db.)"
 		];
@@ -123,6 +130,12 @@ on('shown.bs.modal', '#modal-plan-loading', async event => {
 		}
 		showImportError("Nothing to import was found", `No supported data was recognized in ${selectedFiles[0]}\n\n${tips.join("\n\n")}`);
 		return;
+	}
+
+	if (notices.length) {
+		const noticeElem = cloneTemplate('#tpl-import-notice');
+		noticeElem.innerText = notices.join("\n\n");
+		$('#import-notices').append(noticeElem);
 	}
 
 	for (const file of plan.files) {

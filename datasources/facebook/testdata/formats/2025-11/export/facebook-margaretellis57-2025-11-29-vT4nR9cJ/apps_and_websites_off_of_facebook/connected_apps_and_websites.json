@@ -1,0 +1,18 @@
+{
+  "installed_apps_v2": [
+    {
+      "name": "Maple Street Bakery",
+      "added_timestamp": 1239085619,
+      "user_app_scoped_id": 82634394605218085,
+      "category": "Home and garden",
+      "removed_timestamp": 0
+    },
+    {
+      "name": "Lakeside Public Library",
+      "added_timestamp": 1619721757,
+      "user_app_scoped_id": 26059434486086859,
+      "category": "Home and garden",
+      "removed_timestamp": 0
+    }
+  ]
+}

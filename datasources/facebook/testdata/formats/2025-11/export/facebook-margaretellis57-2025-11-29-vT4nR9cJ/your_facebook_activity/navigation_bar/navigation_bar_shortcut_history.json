@@ -1,0 +1,58 @@
+[
+  {
+    "timestamp": 1528159583,
+    "media": [],
+    "label_values": [
+      {
+        "label": "Placeholder label 1",
+        "vec": [
+          {
+            "dict": [
+              {
+                "label": "Placeholder label 1",
+                "value": "Made-up value 847"
+              }
+            ]
+          },
+          {
+            "dict": [
+              {
+                "label": "Placeholder label 1",
+                "value": "Made-up value 218"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "fbid": "9851625645713993"
+  },
+  {
+    "timestamp": 1493345233,
+    "media": [],
+    "label_values": [
+      {
+        "label": "Placeholder label 1",
+        "vec": [
+          {
+            "dict": [
+              {
+                "label": "Placeholder label 1",
+                "value": "Made-up value 104"
+              }
+            ]
+          },
+          {
+            "dict": [
+              {
+                "label": "Placeholder label 1",
+                "value": "Made-up value 618"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "fbid": "8587308453194568"
+  }
+]

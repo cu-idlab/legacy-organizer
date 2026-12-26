@@ -58,6 +58,12 @@ Timelinize lets you import your data from practically anywhere: your computer, p
 > [!CAUTION]
 > Timelinize is in active development and is still  unstable. The schema is still changing, necessitating starting over from a clean slate when updating. Always keep your original source data. Expect to delete and recreate your timelines as you upgrade to new versions/builds.
 
+### Exports from years ago
+
+Services change the layout of their exports every year or two, and you may import one long after you downloaded it. So the readers for Facebook, Instagram, Google Photos, and iCloud Photos keep supporting old layouts when new ones are added. For every layout there is a small sample in `datasources/*/testdata/formats`, which the tests import; see [`internal/formattest`](internal/formattest/formattest.go) for how to add one.
+
+If something in an export can't be brought in, the page of the import says what it was. Keep the original export until you've read that.
+
 ## Download and run
 
 Download the [latest release](https://github.com/timelinize/timelinize/releases/latest) for your platform.

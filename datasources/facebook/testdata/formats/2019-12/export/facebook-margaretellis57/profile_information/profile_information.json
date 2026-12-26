@@ -1,0 +1,24 @@
+{
+  "profile": {
+    "name": {
+      "full_name": "Margaret Ellis",
+      "first_name": "Margaret",
+      "last_name": "Ellis"
+    },
+    "emails": {
+      "emails": [
+        "margaret.ellis@example.com"
+      ]
+    },
+    "birthday": {
+      "year": 1957,
+      "month": 4,
+      "day": 9
+    },
+    "gender": {
+      "gender_option": "FEMALE",
+      "pronoun": "FEMALE"
+    },
+    "username": "margaretellis57"
+  }
+}

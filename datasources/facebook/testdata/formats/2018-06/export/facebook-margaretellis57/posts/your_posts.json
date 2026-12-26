@@ -1,0 +1,27 @@
+{
+  "status_updates": [
+    {
+      "timestamp": 1514764800,
+      "attachments": [
+        {
+          "data": [
+            {
+              "media": {
+                "uri": "photos_and_videos/Lake_abc/1_n.jpg",
+                "creation_timestamp": 1514764700,
+                "title": "Lake",
+                "description": "The lake in winter"
+              }
+            }
+          ]
+        }
+      ],
+      "data": [
+        {
+          "post": "A day at the caf\u00c3\u00a9"
+        }
+      ],
+      "title": "Margaret Ellis added a new photo."
+    }
+  ]
+}

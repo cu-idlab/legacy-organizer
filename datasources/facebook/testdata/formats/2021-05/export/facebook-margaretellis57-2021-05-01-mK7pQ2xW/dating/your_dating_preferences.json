@@ -1,0 +1,15 @@
+{
+  "dating_preferences": {
+    "min_age": 60,
+    "max_age": 75,
+    "children": "Has grown children",
+    "distance": 50,
+    "gender": [
+      "Female",
+      "Female"
+    ],
+    "religious_views": [
+      "Prefer not to say"
+    ]
+  }
+}

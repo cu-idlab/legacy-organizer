@@ -1,0 +1,16 @@
+== margaretellis57_20210901
+
+message | 2020-09-13 12:26:40 | "Lovely! ❤️" | by Rosa Ellis (instagram_name=Rosa Ellis)
+    -> sent: Margaret Ellis (instagram_name=Margaret Ellis)
+
+social | 2020-09-13 12:26:40 | "First tomatoes 🍅" | at content/posts_1.json | by Margaret Ellis (instagram_username=margaretellis57, gender=female, phone_number=+15555550123, email_address=margaret.ellis@example.com, instagram_bio=Tomatoes & café, birth_date=1957-04-09)
+    -> attachment: social | 2020-09-13 12:26:40 | file 1.jpg of 159 bytes | at media/posts/202009/1.jpg | location 40.01,-105.27 | by Margaret Ellis (instagram_username=margaretellis57, gender=female, phone_number=+15555550123, email_address=margaret.ellis@example.com, instagram_bio=Tomatoes & café, birth_date=1957-04-09)
+
+social | 2020-09-13 12:28:22 | "Two at the café" | at content/posts_1.json | by Margaret Ellis (instagram_username=margaretellis57, gender=female, phone_number=+15555550123, email_address=margaret.ellis@example.com, instagram_bio=Tomatoes & café, birth_date=1957-04-09)
+    -> attachment: social | 2020-09-13 12:28:20 | file 1.jpg of 159 bytes | at media/posts/202009/1.jpg | by Margaret Ellis (instagram_username=margaretellis57, gender=female, phone_number=+15555550123, email_address=margaret.ellis@example.com, instagram_bio=Tomatoes & café, birth_date=1957-04-09)
+    -> attachment: social | 2020-09-13 12:28:21 | file 2.jpg of 160 bytes | at media/posts/202009/2.jpg | by Margaret Ellis (instagram_username=margaretellis57, gender=female, phone_number=+15555550123, email_address=margaret.ellis@example.com, instagram_bio=Tomatoes & café, birth_date=1957-04-09)
+
+social | 2020-09-13 12:30:00 | file 3.jpg of 160 bytes | at media/stories/202009/3.jpg | by Margaret Ellis (instagram_username=margaretellis57, gender=female, phone_number=+15555550123, email_address=margaret.ellis@example.com, instagram_bio=Tomatoes & café, birth_date=1957-04-09) | Caption="Good morning ☀️"
+
+REPORT: Not brought in from margaretellis57_20210901, because this app doesn't read it yet: comments (1 file).
+

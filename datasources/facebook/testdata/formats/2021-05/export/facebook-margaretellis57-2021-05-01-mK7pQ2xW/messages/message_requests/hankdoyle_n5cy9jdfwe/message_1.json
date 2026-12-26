@@ -1,0 +1,23 @@
+{
+  "participants": [
+    {
+      "name": "Hank Doyle"
+    },
+    {
+      "name": "Margaret Ellis"
+    }
+  ],
+  "messages": [
+    {
+      "sender_name": "Hank Doyle",
+      "timestamp_ms": 1436307870442,
+      "content": "We finally painted the porch.",
+      "type": "Generic",
+      "is_unsent": false
+    }
+  ],
+  "title": "Hank Doyle",
+  "is_still_participant": true,
+  "thread_type": "Regular",
+  "thread_path": "message_requests/hankdoyle_n5cy9jdfwe"
+}

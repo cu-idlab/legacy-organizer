@@ -1,0 +1,35 @@
+== takeout-20180901T120000Z-001/Takeout/Google Photos
+
+media | 2016-08-14 12:00:00 | file IMG_1.jpg (not here) | at Lake/IMG_1.jpg | location 40.01,-105.27 | Description="First" URL="https://photos.google.com/photo/x" Views="3"
+    -> in_collection: collection | "Lake" | Description="In winter"
+    -> edit: media | 2016-08-14 12:00:00 | file IMG_1.jpg (not here) | at Lake/IMG_1-edited.jpg | location 40.01,-105.27 | Description="First" URL="https://photos.google.com/photo/x" Views="3"
+
+media | 2016-08-14 12:00:00 | file Sam & Kim's.jpg (not here) | at 2016-08-14 #2/Sam _ Kim_s.jpg | location 40.01,-105.27 | URL="https://photos.google.com/photo/x" Views="3"
+
+media | 2016-08-14 13:06:40 | file IMG_1.jpg (not here) | at Lake/IMG_1(1).jpg | location 40.01,-105.27 | Description="Second, with the same name" URL="https://photos.google.com/photo/x" Views="3"
+    -> in_collection: collection | "Lake" | Description="In winter"
+
+media | 2016-08-14 15:53:20 | file a_very_long_name_for_a_photo_of_the_lake_in_winter_1.jpg (not here) | at Lake/a_very_long_name_for_a_photo_of_the_lake_in_win.jpg | location 40.01,-105.27 | URL="https://photos.google.com/photo/x" Views="3"
+    -> in_collection: collection | "Lake" | Description="In winter"
+
+media | 2016-08-14 18:40:00 | file a_very_long_name_for_a_photo_of_the_lake_in_winter_2.jpg (not here) | at Lake/a_very_long_name_for_a_photo_of_the_lake_in_win(1).jpg | location 40.01,-105.27 | URL="https://photos.google.com/photo/x" Views="3"
+    -> in_collection: collection | "Lake" | Description="In winter"
+
+media | file  of 159 bytes | at Lake/IMG_1.jpg
+    -> in_collection: collection | "Lake" | Description="In winter"
+    -> edit: media | file  of 160 bytes | at Lake/IMG_1-edited.jpg
+
+media | file  of 160 bytes | at 2016-08-14 #2/Sam _ Kim_s.jpg
+
+media | file  of 160 bytes | at Lake/IMG_1(1).jpg
+    -> in_collection: collection | "Lake" | Description="In winter"
+
+media | file  of 160 bytes | at Lake/IMG_1-edited.jpg
+    -> in_collection: collection | "Lake" | Description="In winter"
+
+media | file  of 160 bytes | at Lake/a_very_long_name_for_a_photo_of_the_lake_in_win(1).jpg
+    -> in_collection: collection | "Lake" | Description="In winter"
+
+media | file  of 160 bytes | at Lake/a_very_long_name_for_a_photo_of_the_lake_in_win.jpg
+    -> in_collection: collection | "Lake" | Description="In winter"
+

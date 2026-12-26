@@ -1,0 +1,44 @@
+{
+  "language_and_locale_v2": [
+    {
+      "name": "Made-up name 123",
+      "description": "Made-up description 515",
+      "children": [
+        {
+          "name": "Made-up name 328",
+          "description": "Made-up description 505",
+          "entries": [
+            {
+              "data": {
+                "value": "Made-up value 981"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Made-up name 374",
+          "description": "Made-up description 270",
+          "entries": [
+            {
+              "timestamp": 1551900063,
+              "data": {
+                "name": "Made-up name 942"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Made-up name 534",
+      "description": "Made-up description 782",
+      "entries": [
+        {
+          "data": {
+            "value": "Made-up value 305"
+          }
+        }
+      ]
+    }
+  ]
+}

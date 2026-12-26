@@ -211,7 +211,10 @@ type Recognition struct {
 	// Optional; TODO: used?
 	SnapshotDate *time.Time `json:"snapshot_date,omitempty"`
 
-	// TODO: Add some sort of warning/notice/message if the recognizer has advice/info for the user
+	// Optional; if the input is known to belong to this data source but can't be
+	// imported, this tells the user why, and what to do about it. Only used if
+	// the confidence is 0.
+	Notice string `json:"notice,omitempty"`
 }
 
 // DirEntry is a fs.DirEntry that represents a directory entry (file
@@ -287,9 +290,11 @@ func (d DirEntry) FullPath() string {
 }
 
 // DataSourcesRecognize returns the list of data sources that reportedly
-// recognize the file described by the DirEntry.
-func DataSourcesRecognize(ctx context.Context, entry DirEntry, opts RecognizeParams) ([]DataSourceRecognition, error) {
+// recognize the file described by the DirEntry, and any notices for the user from
+// data sources that know the file but can't import it.
+func DataSourcesRecognize(ctx context.Context, entry DirEntry, opts RecognizeParams) ([]DataSourceRecognition, []string, error) {
 	var results []DataSourceRecognition
+	var notices []string
 	tryDataSource := func(ctx context.Context, ds DataSource) error {
 		if err := ctx.Err(); err != nil {
 			return err
@@ -303,6 +308,8 @@ func DataSourcesRecognize(ctx context.Context, entry DirEntry, opts RecognizePar
 		}
 		if result.Confidence > 0 {
 			results = append(results, DataSourceRecognition{ds, result})
+		} else if result.Notice != "" {
+			notices = append(notices, result.Notice)
 		}
 		return nil
 	}
@@ -317,10 +324,10 @@ func DataSourcesRecognize(ctx context.Context, entry DirEntry, opts RecognizePar
 			continue // this is only a special fallback data source, to be applied in special cases elsewhere
 		}
 		if err := ctx.Err(); err != nil {
-			return nil, fmt.Errorf("trying data sources: %w", err)
+			return nil, nil, fmt.Errorf("trying data sources: %w", err)
 		}
 		if err := tryDataSource(ctx, ds); err != nil {
-			return nil, err
+			return nil, nil, err
 		}
 	}
 
@@ -328,7 +335,7 @@ func DataSourcesRecognize(ctx context.Context, entry DirEntry, opts RecognizePar
 		return results[i].Confidence < results[j].Confidence
 	})
 
-	return results, nil
+	return results, notices, nil
 }
 
 // OAuth2 defines which OAuth2 provider a service

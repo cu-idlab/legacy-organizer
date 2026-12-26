@@ -1,0 +1,19 @@
+{
+  "login_protection_data_v2": [
+    {
+      "name": "Made-up name 495",
+      "session": {
+        "created_timestamp": 1371789058,
+        "updated_timestamp": 1702090365
+      }
+    },
+    {
+      "name": "Made-up name 768",
+      "session": {
+        "created_timestamp": 1394055888,
+        "updated_timestamp": 1471149135,
+        "ip_address": "203.0.113.121"
+      }
+    }
+  ]
+}

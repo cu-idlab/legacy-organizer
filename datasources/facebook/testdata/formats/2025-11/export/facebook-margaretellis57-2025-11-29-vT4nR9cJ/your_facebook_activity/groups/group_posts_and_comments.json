@@ -1,0 +1,88 @@
+{
+  "group_posts_v2": [
+    {
+      "timestamp": 1720719520,
+      "attachments": [
+        {
+          "data": [
+            {
+              "media": {
+                "uri": "your_facebook_activity/posts/media/Kitchenremodel_571920364815/490218374651029.png",
+                "creation_timestamp": 1720719520,
+                "media_metadata": {
+                  "photo_metadata": {
+                    "exif_data": [
+                      {
+                        "iso": 200,
+                        "focal_length": "4/1",
+                        "upload_ip": "203.0.113.237",
+                        "taken_timestamp": 1720714120,
+                        "modified_timestamp": 1720714120,
+                        "camera_make": "Examplecam",
+                        "camera_model": "Examplecam 100",
+                        "exposure": "1/125",
+                        "f_stop": "28/10",
+                        "orientation": 1,
+                        "original_width": 200,
+                        "original_height": 200
+                      }
+                    ]
+                  }
+                },
+                "description": "Does anyone still have the lake photos?"
+              }
+            }
+          ]
+        }
+      ],
+      "data": [
+        {
+          "post": "First tomatoes of the year."
+        }
+      ],
+      "title": "Margaret Ellis posted in Riverside Garden Club."
+    },
+    {
+      "timestamp": 1269627899,
+      "attachments": [
+        {
+          "data": [
+            {
+              "media": {
+                "uri": "your_facebook_activity/posts/media/Kitchenremodel_571920364815/490218374651029.png",
+                "creation_timestamp": 1269627899,
+                "media_metadata": {
+                  "photo_metadata": {
+                    "exif_data": [
+                      {
+                        "iso": 100,
+                        "focal_length": "4/1",
+                        "upload_ip": "203.0.113.173",
+                        "taken_timestamp": 1269622499,
+                        "modified_timestamp": 1269622499,
+                        "camera_make": "Examplecam",
+                        "camera_model": "Examplecam 100",
+                        "exposure": "1/125",
+                        "f_stop": "28/10",
+                        "orientation": 1,
+                        "original_width": 200,
+                        "original_height": 200
+                      }
+                    ]
+                  }
+                },
+                "description": "Happy birthday! \u00f0\u009f\u008e\u0082"
+              }
+            }
+          ]
+        }
+      ],
+      "data": [
+        {
+          "post": "Does anyone still have the lake photos?"
+        }
+      ],
+      "title": "Margaret Ellis posted in Riverside Garden Club."
+    }
+  ]
+}

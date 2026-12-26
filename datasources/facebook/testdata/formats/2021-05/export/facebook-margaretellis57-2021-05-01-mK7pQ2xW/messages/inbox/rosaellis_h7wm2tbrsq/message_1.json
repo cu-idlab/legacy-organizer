@@ -1,0 +1,30 @@
+{
+  "participants": [
+    {
+      "name": "Rosa Ellis"
+    },
+    {
+      "name": "Margaret Ellis"
+    }
+  ],
+  "messages": [
+    {
+      "sender_name": "Rosa Ellis",
+      "timestamp_ms": 1594562642333,
+      "content": "Does anyone still have the lake photos?",
+      "type": "Generic",
+      "is_unsent": false
+    },
+    {
+      "sender_name": "Margaret Ellis",
+      "timestamp_ms": 1424802641552,
+      "content": "Happy birthday! \u00f0\u009f\u008e\u0082",
+      "type": "Generic",
+      "is_unsent": false
+    }
+  ],
+  "title": "Rosa Ellis",
+  "is_still_participant": true,
+  "thread_type": "Regular",
+  "thread_path": "inbox/rosaellis_h7wm2tbrsq"
+}

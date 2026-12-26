@@ -70,8 +70,13 @@ async function navigateSPA(addrBarDestination, scrollToTop) {
 		addrBarDestination = currentURI();
 	}
 
-	// redirect to setup (or away from it) accordingly
-	if (!tlz.openRepos.length) {
+	// redirect to setup (or away from it) accordingly; the archive guide is
+	// the exception, since people need it before they have anything to import
+	if (splitPathAndQueryString(addrBarDestination).path === "/guide") {
+		if (tlz.openRepos.length) {
+			await updateRepoOwners();
+		}
+	} else if (!tlz.openRepos.length) {
 		console.log("no repositories are open; redirecting to setup");
 		addrBarDestination = "/setup";
 	} else if (!await updateRepoOwners()) {

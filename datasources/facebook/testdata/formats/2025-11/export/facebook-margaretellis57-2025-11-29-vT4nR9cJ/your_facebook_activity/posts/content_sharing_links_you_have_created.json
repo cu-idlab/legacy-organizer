@@ -1,0 +1,36 @@
+[
+  {
+    "timestamp": 1507319171,
+    "media": [],
+    "label_values": [
+      {
+        "label": "Placeholder label 1",
+        "value": "https://www.facebook.com/made-up-page-465/",
+        "href": "https://www.facebook.com/made-up-page-465/"
+      },
+      {
+        "label": "Placeholder label 2",
+        "value": "https://www.facebook.com/made-up-page-698/",
+        "href": "https://www.facebook.com/made-up-page-698/"
+      }
+    ],
+    "fbid": "1524070247677190"
+  },
+  {
+    "timestamp": 1657741726,
+    "media": [],
+    "label_values": [
+      {
+        "label": "Placeholder label 1",
+        "value": "https://www.facebook.com/made-up-page-624/",
+        "href": "https://www.facebook.com/made-up-page-624/"
+      },
+      {
+        "label": "Placeholder label 2",
+        "value": "https://www.facebook.com/made-up-page-310/",
+        "href": "https://www.facebook.com/made-up-page-310/"
+      }
+    ],
+    "fbid": "3271781532862649"
+  }
+]

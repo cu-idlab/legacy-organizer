@@ -263,6 +263,7 @@ func (a *handoffArchive) readMe() string {
 		top, _, _ := strings.Cut(f.dest, "/")
 		used[top] = true
 	}
+	explain(used[handoffFoldersDir], handoffFoldersDir, "Folders that were added as they were, with their photos and documents.")
 	explain(used[handoffPhotosDir], handoffPhotosDir, "The original photos and videos, by year.")
 	explain(used[handoffAudioDir], handoffAudioDir, "Recordings and music, by year.")
 	explain(used[handoffDocumentsDir], handoffDocumentsDir, "Other files, by year.")
@@ -274,7 +275,7 @@ func (a *handoffArchive) readMe() string {
 Saved ` + a.info.Created.Format(handoffDateFormat) + `
 
 TO LOOK THROUGH IT
-Open "` + handoffStartPage + `". It opens in a web browser, like Safari,
+Open "` + HandoffStartPage + `". It opens in a web browser, like Safari,
 Chrome, or Edge. Nothing needs to be installed, and it works without the Internet.
 
 If you received this as a single .zip file, unzip it first. On a Mac, double-click

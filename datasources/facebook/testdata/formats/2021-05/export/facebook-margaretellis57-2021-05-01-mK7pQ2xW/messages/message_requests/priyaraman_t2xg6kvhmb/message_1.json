@@ -1,0 +1,23 @@
+{
+  "participants": [
+    {
+      "name": "Priya Raman"
+    },
+    {
+      "name": "Margaret Ellis"
+    }
+  ],
+  "messages": [
+    {
+      "sender_name": "Priya Raman",
+      "timestamp_ms": 1582586358728,
+      "content": "Thank you all for the kind words \u00e2\u009d\u00a4\u00ef\u00b8\u008f",
+      "type": "Generic",
+      "is_unsent": false
+    }
+  ],
+  "title": "Priya Raman",
+  "is_still_participant": true,
+  "thread_type": "Regular",
+  "thread_path": "message_requests/priyaraman_t2xg6kvhmb"
+}

@@ -58,6 +58,7 @@ function packageContentsList(info) {
 		number(info.videos, "video", "videos"),
 		number(info.audio, "recording", "recordings"),
 		number(info.albums, "album", "albums"),
+		info.folders && `${number(info.folder_files, "file", "files")} in ${number(info.folders, "folder", "folders")} that you added`,
 		number(info.posts, "post", "posts"),
 		info.messages && `${number(info.messages, "message", "messages")} in ${number(info.conversations, "conversation", "conversations")}`,
 		number(info.emails, "email", "emails"),

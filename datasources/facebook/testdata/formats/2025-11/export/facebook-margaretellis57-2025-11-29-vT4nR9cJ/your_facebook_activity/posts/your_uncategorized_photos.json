@@ -1,0 +1,32 @@
+{
+  "other_photos_v2": [
+    {
+      "uri": "your_facebook_activity/posts/media/Kitchenremodel_571920364815/490218374651029.png",
+      "creation_timestamp": 1369920746,
+      "media_metadata": {
+        "photo_metadata": {
+          "exif_data": [
+            {
+              "upload_ip": "203.0.113.180",
+              "taken_timestamp": 1369915346
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uri": "your_facebook_activity/posts/media/Kitchenremodel_571920364815/490218374651029.png",
+      "creation_timestamp": 1596437166,
+      "media_metadata": {
+        "photo_metadata": {
+          "exif_data": [
+            {
+              "upload_ip": "203.0.113.48",
+              "taken_timestamp": 1596431766
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

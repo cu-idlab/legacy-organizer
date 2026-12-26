@@ -42,6 +42,9 @@ type importJobCheckpoint struct {
 	// these fields remember the count of new items that will need thumbnails
 	ThumbnailCount int64 `json:"thumbnail_count"`
 
+	// what could not be brought in from the files that are already done
+	Report *ImportReport `json:"report,omitempty"`
+
 	// This is passed through to the data source; and we would be using
 	// json.RawMessage here so that, when loading a checkpoint, the
 	// raw bytes are returned to the data source, but this would mean
@@ -63,15 +66,18 @@ type importJobCheckpoint struct {
 type ImportJob struct {
 	// accessed atomically (placed first to align on 64-bit word boundary, for 32-bit systems)
 	// (reset each time the job is started)
-	itemCount, newItemCount, updatedItemCount, skippedItemCount *int64
-	newEntityCount                                              *int64
-	thumbnailCount                                              *int64
+	graphCount, itemCount, newItemCount, updatedItemCount, skippedItemCount *int64
+	newEntityCount                                                          *int64
+	thumbnailCount                                                          *int64
 
 	job *ActiveJob
 
 	// interactive jobs need access to the current processor to send graphs ready for processing
 	p   *processor
 	pMu *sync.Mutex
+
+	// what could not be brought in; shown to the user when the job is done
+	report *ImportReport
 
 	Plan              ImportPlan        `json:"plan,omitempty"`
 	ProcessingOptions ProcessingOptions `json:"processing_options,omitempty"`
@@ -84,6 +90,7 @@ func (ij ImportJob) checkpoint(estimatedSize *int64, outer, inner int, ds any) e
 		OuterIndex:           outer,
 		InnerIndex:           inner,
 		ThumbnailCount:       atomic.LoadInt64(ij.thumbnailCount),
+		Report:               ij.report,
 		DataSourceCheckpoint: ds,
 	})
 }
@@ -123,6 +130,7 @@ func (ij ImportJob) checkpoint(estimatedSize *int64, outer, inner int, ds any) e
 
 func (ij *ImportJob) Run(job *ActiveJob, checkpoint []byte) error {
 	ij.job = job
+	ij.graphCount = new(int64)
 	ij.itemCount = new(int64)
 	ij.newItemCount = new(int64)
 	ij.updatedItemCount = new(int64)
@@ -130,6 +138,7 @@ func (ij *ImportJob) Run(job *ActiveJob, checkpoint []byte) error {
 	ij.newEntityCount = new(int64)
 	ij.thumbnailCount = new(int64)
 	ij.pMu = new(sync.Mutex)
+	ij.report = new(ImportReport)
 
 	estimating := ij.EstimateTotal
 
@@ -145,6 +154,9 @@ func (ij *ImportJob) Run(job *ActiveJob, checkpoint []byte) error {
 		}
 		// restore thumbnail-eligible item count
 		atomic.StoreInt64(ij.thumbnailCount, chkpt.ThumbnailCount)
+		if chkpt.Report != nil {
+			ij.report = chkpt.Report
+		}
 		// in theory, resuming a job should have the same configuration as
 		// before, so this may take us out of "estimating" mode if that had
 		// already been completed, but I don't think it should ever put us
@@ -399,6 +411,11 @@ func (ij *ImportJob) Run(job *ActiveJob, checkpoint []byte) error {
 
 	job.Logger().Info("import complete; cleaning up")
 
+	if summary := ij.report.String(); summary != "" {
+		job.Logger().Warn("some data was not imported", zap.Any("report", ij.report))
+		job.ResultMessage(summary)
+	}
+
 	if err := ij.successCleanup(); err != nil {
 		job.Logger().Error("cleaning up after import job", zap.Error(err))
 	}
@@ -420,6 +437,11 @@ type ImportParams struct {
 	// Send graphs on this channel to put them through the
 	// processing pipeline and add them to the timeline.
 	Pipeline chan<- *Graph `json:"-"`
+
+	// Tell this about anything in the input that isn't brought
+	// in, so the user can be told. May be nil, which is safe to
+	// use (it is nil if the import is only being estimated).
+	Report *ImportReport `json:"-"`
 
 	// The logger to use.
 	Log *zap.Logger `json:"-"`
@@ -654,6 +676,10 @@ type FileImport struct {
 // can tweak the results and approve a final import plan.
 type ProposedImportPlan struct {
 	Files []ProposedFileImport `json:"files,omitempty"`
+
+	// What to tell the user about files that were recognized
+	// but will not be imported.
+	Notices []string `json:"notices,omitempty"`
 }
 
 type ProposedFileImport struct {

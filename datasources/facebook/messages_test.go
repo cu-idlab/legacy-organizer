@@ -68,7 +68,7 @@ func testMessageMedia(t *testing.T, folder string) {
 		Pipeline: pipeline,
 		Continue: func() error { return nil },
 	}
-	if err := GetMessages("facebook", dirEntry, params); err != nil {
+	if err := GetMessages(t.Context(), "facebook", dirEntry, params, NewHTMLReader(dirEntry, params, nil)); err != nil {
 		t.Fatal(err)
 	}
 	close(pipeline)

@@ -1,0 +1,5 @@
+{
+	"about": "The structure of a real export of 2021-05-01, with all data replaced (see facebook-copies in the project files). The profile is in \"profile\" and has no username, videos are in \"videos\", and photos_and_videos is a folder of its own.",
+	"import": ["facebook-margaretellis57-2021-05-01-mK7pQ2xW"],
+	"options": {"username": "margaretellis57"}
+}

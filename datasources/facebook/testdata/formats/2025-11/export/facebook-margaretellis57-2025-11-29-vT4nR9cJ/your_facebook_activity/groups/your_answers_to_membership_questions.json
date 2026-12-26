@@ -1,0 +1,22 @@
+{
+  "group_membership_questions_answers_v2": {
+    "group_answers": [
+      {
+        "answers": [
+          {
+            "question": "Why would you like to join?",
+            "answer": "Yes, I will",
+            "timestamp": 1446054352
+          },
+          {
+            "question": "Why would you like to join?",
+            "answer": "My neighbor and/or my daughter",
+            "timestamp": 1599986912
+          }
+        ],
+        "rules_agreement": false,
+        "group_name": "Riverside Garden Club"
+      }
+    ]
+  }
+}

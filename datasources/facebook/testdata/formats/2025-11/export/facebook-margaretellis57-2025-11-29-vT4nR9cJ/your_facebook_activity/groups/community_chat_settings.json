@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Made-up title 753",
+    "media": [],
+    "label_values": [
+      {
+        "label": "Placeholder label 1",
+        "value": "Made-up value 10"
+      },
+      {
+        "label": "Placeholder label 2",
+        "value": "Made-up value 300"
+      }
+    ],
+    "fbid": "4899333352546737"
+  },
+  {
+    "title": "Made-up title 146",
+    "media": [],
+    "label_values": [
+      {
+        "label": "Placeholder label 1",
+        "value": "Made-up value 4"
+      },
+      {
+        "label": "Placeholder label 2",
+        "value": "Made-up value 589"
+      }
+    ],
+    "fbid": "3802928917611661"
+  }
+]

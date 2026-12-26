@@ -1,0 +1,16 @@
+== facebook-margaretellis57
+
+message | 2020-08-01 03:15:00 | "Boa noite" | by Bento Lima (facebook_name=Bento Lima)
+    -> sent: Margaret Ellis (facebook_name=Margaret Ellis)
+    -> sent: Rosa Ellis (facebook_name=Rosa Ellis)
+
+social | "Uma data que ninguém conhece" | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis) | Title="Margaret Ellis atualizou o status."
+
+social | 2014-03-05 18:04:05 | "" | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis) | Title="Margaret Ellis esteve em Paraty."
+    -> attachment: Paraty (address=Centro Histórico)
+
+social | 2016-12-25 12:00:00 | "Que saudade da fazenda" | by Margaret Ellis (facebook_username=margaretellis57, facebook_name=Margaret Ellis) | Title="Margaret Ellis atualizou o status."
+
+REPORT: Some of this could not be read, so keep the original export:
+• your_activity_across_facebook/posts/your_posts_1.html in facebook-margaretellis57: an entry has its date in a form or language that this app doesn't know, so it was brought in without one
+

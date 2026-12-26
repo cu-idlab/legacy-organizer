@@ -1,0 +1,26 @@
+{
+  "autofill_information_v2": {
+    "EMAIL": [
+      "margaret.ellis@example.com"
+    ],
+    "GENDER": [
+      "Female"
+    ],
+    "SLIDER": [
+      "Fairhaven",
+      "Fairhaven"
+    ],
+    "FIRST_NAME": [
+      "Margaret"
+    ],
+    "LAST_NAME": [
+      "Ellis"
+    ],
+    "FULL_NAME": [
+      "Margaret Ellis"
+    ],
+    "WORK_EMAIL": [
+      "mellis57@example.org"
+    ]
+  }
+}

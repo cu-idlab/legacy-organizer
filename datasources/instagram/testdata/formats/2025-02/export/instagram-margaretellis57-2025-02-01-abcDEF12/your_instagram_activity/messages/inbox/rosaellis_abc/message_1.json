@@ -1,0 +1,18 @@
+{
+  "participants": [
+    {
+      "name": "Rosa Ellis"
+    },
+    {
+      "name": "Margaret Ellis"
+    }
+  ],
+  "messages": [
+    {
+      "sender_name": "Rosa Ellis",
+      "timestamp_ms": 1600000000000,
+      "content": "Lovely! \u00e2\u009d\u00a4\u00ef\u00b8\u008f"
+    }
+  ],
+  "title": "Rosa Ellis"
+}

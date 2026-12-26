@@ -1,0 +1,48 @@
+[
+  {
+    "media": [],
+    "label_values": [
+      {
+        "label": "Placeholder label 1",
+        "vec": [
+          {
+            "dict": [
+              {
+                "label": "Placeholder label 1",
+                "value": "Made-up value 381"
+              },
+              {
+                "label": "Placeholder label 2",
+                "value": "Made-up value 569"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "fbid": "3982898619858210"
+  },
+  {
+    "media": [],
+    "label_values": [
+      {
+        "label": "Placeholder label 1",
+        "vec": [
+          {
+            "dict": [
+              {
+                "label": "Placeholder label 1",
+                "value": "Made-up value 134"
+              },
+              {
+                "label": "Placeholder label 2",
+                "value": "Made-up value 895"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "fbid": "8419777110723960"
+  }
+]

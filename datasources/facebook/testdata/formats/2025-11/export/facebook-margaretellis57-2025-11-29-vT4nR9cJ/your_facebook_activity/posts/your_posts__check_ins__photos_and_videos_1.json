@@ -1,0 +1,26 @@
+{
+  "timestamp": 1595088324,
+  "attachments": [
+    {
+      "data": [
+        {
+          "life_event": {
+            "title": "Started a new job",
+            "start_date": {
+              "year": 2011,
+              "month": 12,
+              "day": 1
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "data": [
+    {
+      "backdated_timestamp": 283996800
+    },
+    {}
+  ],
+  "title": "Margaret Ellis added a new photo."
+}

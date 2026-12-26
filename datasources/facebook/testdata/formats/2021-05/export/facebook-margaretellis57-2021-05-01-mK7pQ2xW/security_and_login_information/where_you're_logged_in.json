@@ -1,0 +1,25 @@
+{
+  "active_sessions": [
+    {
+      "created_timestamp": 1463866276,
+      "ip_address": "203.0.113.60",
+      "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+      "datr_cookie": "ZGrib8-FUcJ84vw3yqfEDSas",
+      "device": "Examplephone 12",
+      "location": "Fairhaven, Colorado, United States",
+      "app": "Facebook app",
+      "session_type": "Mobile"
+    },
+    {
+      "created_timestamp": 1300978906,
+      "updated_timestamp": 1502235876,
+      "ip_address": "203.0.113.106",
+      "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+      "datr_cookie": "mxwEBJi8Jv7f2_aiqSK9zU3-",
+      "device": "Examplephone 12",
+      "location": "Fairhaven, Colorado, United States",
+      "app": "Facebook app",
+      "session_type": "Mobile"
+    }
+  ]
+}

@@ -26,10 +26,13 @@ import (
 	"fmt"
 	"io/fs"
 	"os"
+	"path"
 	"slices"
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/maruel/natural"
 )
 
 // the person whose timeline it is always has this row ID
@@ -57,6 +60,7 @@ type handoffArchive struct {
 	// what the pages show
 	gallery       []*handoffFile // photos, videos, and audio
 	albums        []*handoffAlbum
+	folders       []*handoffFolder
 	posts         []*handoffItem
 	conversations []*handoffConversation
 	emails        []*handoffItem
@@ -69,6 +73,7 @@ type handoffItem struct {
 	class      string
 	time       time.Time // zero if not known
 	until      time.Time // zero if it isn't a span of time
+	before     time.Time // if set, all that's known is that it's from between time and this
 	noZone     bool      // if the time zone isn't known
 	approx     bool      // if the time isn't exact
 	attrID     uint64
@@ -91,7 +96,8 @@ type handoffItem struct {
 	page       string // the page it is on, relative to the pages folder
 	missing    bool   // the item has details about a file, but there is no file
 	collection bool
-	motion     bool // the moving part of a photo, such as a Live Photo
+	motion     bool   // the moving part of a photo, such as a Live Photo
+	folder     string // path of the personal folder it is in, with forward slashes; empty if it isn't in one
 }
 
 type handoffReaction struct {
@@ -120,6 +126,15 @@ type handoffAlbum struct {
 	files       []*handoffFile
 	page        string
 }
+
+// handoffFolder is a folder that someone put together themselves. Each folder within one is its own handoffFolder.
+type handoffFolder struct {
+	path  string // with forward slashes
+	items []*handoffItem
+	page  string
+}
+
+func (folder *handoffFolder) title() string { return strings.ReplaceAll(folder.path, "/", " / ") }
 
 type handoffConversation struct {
 	key    string
@@ -153,6 +168,7 @@ type handoffFile struct {
 	viewable string         // version that browsers can show, relative to the pages folder; empty if there is none or no need
 	page     string         // page of the gallery it is on
 	albums   []*handoffAlbum
+	folders  []*handoffFolder
 }
 
 func (f *handoffFile) best() *handoffItem { return f.items[0] }
@@ -202,6 +218,7 @@ func (tl *Timeline) loadHandoffArchive(ctx context.Context) (_ *handoffArchive, 
 		return nil, err
 	}
 	a.arrange()
+	a.arrangeFolders()
 	a.nameFiles()
 	a.summarize()
 	return a, nil
@@ -377,6 +394,9 @@ func newHandoffItem(ir ItemRow) *handoffItem {
 	if it.source == "" {
 		it.source = "Added by hand"
 	}
+	if deref(ir.DataSourceName) == PersonalFolderDataSource {
+		it.folder = path.Dir(deref(ir.IntermediateLocation))
+	}
 	it.collection = it.class == ClassCollection.Name
 	if ir.Timestamp != nil {
 		it.time = handoffTime(*ir.Timestamp, ir.TimeOffset)
@@ -387,6 +407,7 @@ func newHandoffItem(ir ItemRow) *handoffItem {
 		it.until = handoffTime(*ir.Timespan, ir.TimeOffset)
 	case ir.Timeframe != nil:
 		it.approx = true
+		it.before = handoffTime(*ir.Timeframe, ir.TimeOffset)
 	}
 	const day = 24 * 60 * 60 * 1000 // in milliseconds
 	if deref(ir.TimeUncertainty) >= day || deref(ir.TimeUncertainty) < 0 {
@@ -419,11 +440,11 @@ func newHandoffItem(ir ItemRow) *handoffItem {
 	return it
 }
 
-// handoffTime returns the time to show. If the time zone isn't known, then what is stored is
-// what the clock said, as if it was in UTC; the time zone of this computer has nothing to do with it.
+// handoffTime returns the time to show. If the time zone isn't known, then what the clock said
+// was stored as if it was in the time zone of this computer, so that is how to get it back.
 func handoffTime(t time.Time, offset *int) time.Time {
 	if offset == nil {
-		return t.UTC()
+		return t.Local()
 	}
 	return t
 }
@@ -476,6 +497,8 @@ func (a *handoffArchive) loadRelationships(ctx context.Context) error {
 		from, to := a.itemByID[deref(fromItemID)], a.itemByID[deref(toItemID)]
 
 		switch {
+		case from != nil && to != nil && label == RelInCollection.Label && to.folder != "":
+			// not an album; see arrangeFolders
 		case from != nil && to != nil && label == RelInCollection.Label:
 			album := albums[to.id]
 			if album == nil {
@@ -606,6 +629,12 @@ func (a *handoffArchive) findFiles() error {
 				}
 				return 1
 			}
+			if x.approx != y.approx {
+				if y.approx {
+					return -1
+				}
+				return 1
+			}
 			if xm, ym := x.class == ClassMedia.Name, y.class == ClassMedia.Name; xm != ym {
 				if xm {
 					return -1
@@ -685,6 +714,8 @@ func (a *handoffArchive) arrange() {
 			}
 		case it.class == ClassSocial.Name:
 			a.posts = append(a.posts, it)
+		case it.folder != "" && it.file != nil:
+			// shown in its folder, and in the gallery if it's a photo, etc.
 		case it.file != nil && it.file.role == roleGallery, it.missing && it.class == ClassMedia.Name:
 			// shown in the gallery, or listed as missing
 		default:
@@ -713,6 +744,47 @@ func (a *handoffArchive) arrange() {
 	slices.SortStableFunc(a.albums, func(x, y *handoffAlbum) int {
 		return strings.Compare(strings.ToLower(x.name), strings.ToLower(y.name))
 	})
+}
+
+// arrangeFolders sorts the files of personal folders into those folders. All kinds
+// of files are kept together, in the order that a computer would show them, since the
+// names of files and folders may be all there is to explain what they are.
+func (a *handoffArchive) arrangeFolders() {
+	byPath := make(map[string]*handoffFolder)
+	for _, it := range a.items {
+		if it.folder == "" || it.file == nil || it.collection || it.motion {
+			continue
+		}
+		folder := byPath[it.folder]
+		if folder == nil {
+			folder = &handoffFolder{path: it.folder}
+			byPath[it.folder] = folder
+			a.folders = append(a.folders, folder)
+		}
+		folder.items = append(folder.items, it)
+		if !slices.Contains(it.file.folders, folder) {
+			it.file.folders = append(it.file.folders, folder)
+		}
+	}
+	slices.SortFunc(a.folders, func(x, y *handoffFolder) int {
+		// compare each part, so that folders come right before those within them
+		return slices.CompareFunc(strings.Split(x.path, "/"), strings.Split(y.path, "/"), compareNatural)
+	})
+	for _, folder := range a.folders {
+		slices.SortStableFunc(folder.items, func(x, y *handoffItem) int { return compareNatural(x.filename, y.filename) })
+	}
+}
+
+// compareNatural compares names so that "Photo 2" comes before "Photo 10".
+func compareNatural(x, y string) int {
+	x, y = strings.ToLower(x), strings.ToLower(y)
+	switch {
+	case x == y:
+		return 0
+	case natural.Less(x, y):
+		return -1
+	}
+	return 1
 }
 
 func compareHandoffFiles(x, y *handoffFile) int {
@@ -774,6 +846,10 @@ func (a *handoffArchive) addToConversation(convos map[string]*handoffConversatio
 func (a *handoffArchive) summarize() {
 	a.info.Name = a.name
 	a.info.Albums = len(a.albums)
+	a.info.Folders = len(a.folders)
+	for _, folder := range a.folders {
+		a.info.FolderFiles += len(folder.items)
+	}
 	a.info.Posts = len(a.posts)
 	a.info.Conversations = len(a.conversations)
 	a.info.Emails = len(a.emails)

@@ -1,0 +1,15 @@
+== iCloud Photos Part 1 of 2
+
+media | 2020-12-12 08:11:00 | file IMG_1.JPG of 159 bytes | at iCloud Photos Part 1 of 2/Photos/IMG_1.JPG | by  (entity 1) | Favorited="true" View count="5" iCloud file checksum="abc" iCloud import date="Sunday December 13,2020 8:11 AM GMT"
+
+media | 2020-12-12 08:11:00 | file IMG_2.JPG of 160 bytes | at iCloud Photos Part 1 of 2/Photos/IMG_2.JPG | by  (entity 1) | View count="5" iCloud file checksum="abc" iCloud import date="Sunday December 13,2020 8:11 AM GMT"
+
+media | file IMG_1.JPG of 159 bytes | at iCloud Photos Part 1 of 2/Photos/IMG_1.JPG | by  (entity 1)
+    -> in_collection 0: collection | "Winter" | by  (entity 1)
+
+media | file IMG_1.JPG of 159 bytes | at iCloud Photos Part 1 of 2/Photos/IMG_1.JPG | by  (entity 1)
+    -> in_collection 1: collection | "Lake" | by  (entity 1)
+
+media | file IMG_2.JPG of 160 bytes | at iCloud Photos Part 1 of 2/Photos/IMG_2.JPG | by  (entity 1)
+    -> in_collection 0: collection | "Lake" | by  (entity 1)
+

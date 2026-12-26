@@ -24,6 +24,7 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"maps"
 	"net/http"
 	"net/url"
 	"os"
@@ -489,6 +490,8 @@ func (app *App) PlanImport(ctx context.Context, options PlannerOptions) (timelin
 	// as we go, and doing prefix comparisons, etc. But I bet the std lib handles edge cases
 	// that I don't want to think about, so I'm going to stick to using fs.WalkDir().
 
+	var takeout takeoutFolders
+
 	startingDir := filepath.Base(options.Path)
 	tree = append(tree, startingDir)
 	currentDir = startingDir
@@ -577,9 +580,20 @@ func (app *App) PlanImport(ctx context.Context, options PlannerOptions) (timelin
 			Filename: fpath,
 		}
 
-		results, err := timeline.DataSourcesRecognize(ctx, walkedFile, options.RecognizeParams)
+		results, notices, err := timeline.DataSourcesRecognize(ctx, walkedFile, options.RecognizeParams)
 		if err != nil {
 			return fmt.Errorf("recognizing %s: %w", fpath, err)
+		}
+		takeout.visit(path.Join(filepath.Base(options.Path), fpath), d, len(results) > 0)
+		if len(results) == 0 && len(notices) > 0 {
+			name := filepath.Base(filepath.Join(options.Path, filepath.FromSlash(fpath)))
+			for _, notice := range notices {
+				plan.Notices = append(plan.Notices, name+": "+notice)
+			}
+			if d.IsDir() {
+				return fs.SkipDir // nothing inside it can be imported on its own
+			}
+			return nil
 		}
 
 		// fast-path if no results
@@ -632,6 +646,10 @@ func (app *App) PlanImport(ctx context.Context, options PlannerOptions) (timelin
 	for len(tree) > 0 {
 		finalizeDirectory(tree[len(tree)-1])
 		tree = tree[:len(tree)-1]
+	}
+
+	if notice := takeout.notice(); notice != "" {
+		plan.Notices = append(plan.Notices, notice)
 	}
 
 	// linearize the map of results
@@ -702,6 +720,37 @@ func (app *App) PlanImport(ctx context.Context, options PlannerOptions) (timelin
 	})
 
 	return plan, nil
+}
+
+// takeoutFolders keeps track of the folders in Google Takeout exports. There is one for
+// each Google product, and it's easy to miss that most of them can't be imported.
+type takeoutFolders map[string]bool // name of the folder => whether anything in it is recognized
+
+func (folders *takeoutFolders) visit(fpath string, d fs.DirEntry, recognized bool) {
+	parts := strings.Split(fpath, "/")
+	idx := slices.Index(parts, "Takeout")
+	if idx < 0 || idx+1 >= len(parts) || (idx+2 == len(parts) && !d.IsDir()) {
+		return
+	}
+	if *folders == nil {
+		*folders = make(takeoutFolders)
+	}
+	product := parts[idx+1]
+	(*folders)[product] = (*folders)[product] || recognized
+}
+
+// notice returns what to tell the user, or an empty string if everything is recognized.
+func (folders takeoutFolders) notice() string {
+	var unread []string
+	for _, product := range slices.Sorted(maps.Keys(folders)) {
+		if !folders[product] {
+			unread = append(unread, product)
+		}
+	}
+	if len(unread) == 0 {
+		return ""
+	}
+	return "These parts of the Google export can't be imported yet, so keep the original export: " + strings.Join(unread, ", ")
 }
 
 func hasDataSource(matches []timeline.DataSourceRecognition, target timeline.DataSource) bool {

@@ -1,0 +1,22 @@
+{
+  "participants": [
+    {
+      "name": "Hank Doyle"
+    },
+    {
+      "name": "Margaret Ellis"
+    }
+  ],
+  "messages": [
+    {
+      "sender_name": "Hank Doyle",
+      "timestamp_ms": 1369755069986,
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    }
+  ],
+  "title": "Hank Doyle",
+  "is_still_participant": true,
+  "thread_path": "filtered_threads/hankdoyle_739164820573916",
+  "magic_words": []
+}

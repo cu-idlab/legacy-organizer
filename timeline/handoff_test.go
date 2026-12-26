@@ -27,6 +27,7 @@ import (
 	"image/png"
 	"net/url"
 	"os"
+	"path"
 	"path/filepath"
 	"regexp"
 	"slices"
@@ -459,6 +460,24 @@ func TestHandoffVerify(t *testing.T) {
 	}
 }
 
+func TestHandoffTime(t *testing.T) {
+	original := time.Local
+	defer func() { time.Local = original }()
+	time.Local = time.FixedZone("somewhere", -7*60*60)
+
+	// as they are read from the database
+	const format = "2006-01-02 15:04"
+	unknownZone := time.Date(2023, 6, 10, 18, 30, 0, 0, time.Local).UTC()
+	if got := handoffTime(unknownZone, nil).Format(format); got != "2023-06-10 18:30" {
+		t.Errorf("time isn't what the clock said: %s", got)
+	}
+	offset := 2 * 60 * 60
+	knownZone := time.Date(2023, 6, 10, 18, 30, 0, 0, time.FixedZone("", offset))
+	if got := handoffTime(knownZone, &offset).Format(format); got != "2023-06-10 18:30" {
+		t.Errorf("time isn't in its own time zone: %s", got)
+	}
+}
+
 func TestHandoffSafeName(t *testing.T) {
 	for input, want := range map[string]string{
 		"beach.jpg":                       "beach.jpg",
@@ -502,5 +521,71 @@ there</h1><p onclick="x()">One<br>two <b>three</b></p><div>Four</div><svg><scrip
 	}
 	if want := "Hello there\n\nOne\ntwo three\n\nFour\nbadgood"; text != want {
 		t.Errorf("expected text %q, got %q", want, text)
+	}
+}
+
+func TestHandoffPackagePersonalFolders(t *testing.T) {
+	fix := newHandoffFixture(t)
+	fix.person("Margaret Ellis", "margaret@example.com")
+
+	add := func(location, class, dataType, when, until string, content []byte) {
+		t.Helper()
+		id := fix.item(handoffFixtureItem{source: PersonalFolderDataSource, class: class, filename: path.Base(location),
+			dataType: dataType, file: "data/" + location, content: content, when: when})
+		var timeframe any
+		if until != "" {
+			ts, err := time.Parse(time.DateTime, until)
+			if err != nil {
+				t.Fatal(err)
+			}
+			timeframe = ts.UnixMilli()
+		}
+		fix.exec(`UPDATE items SET intermediate_location=?, timeframe=?, time_offset=0 WHERE id=?`, location, timeframe, id)
+	}
+	const christmas = "Family/Scans/Christmas 1962/"
+	add(christmas+"scan10.jpg", ClassMedia.Name, "image/jpeg", "1962-01-01 00:00:00", "1963-01-01 00:00:00", handoffTestPicture(t, 10))
+	add(christmas+"scan9.jpg", ClassMedia.Name, "image/jpeg", "1962-01-01 00:00:00", "1963-01-01 00:00:00", handoffTestPicture(t, 9))
+	add("Family/Letters/letter.docx", ClassDocument.Name, "application/msword", "", "", []byte("Dear Mother"))
+
+	_, folder := fix.make(t.TempDir())
+	files := readHandoffPackage(t, folder)
+	checkHandoffLinks(t, files)
+
+	if got := string(files["Folders/Family/Letters/letter.docx"]); got != "Dear Mother" {
+		t.Errorf("letter isn't in its folder as it was: %q", got)
+	}
+	overview := string(files["Pages/folders.html"])
+	for _, expected := range []string{"Family / Letters", "Family / Scans / Christmas 1962"} {
+		if !strings.Contains(overview, expected) {
+			t.Errorf("folder %q isn't listed", expected)
+		}
+	}
+	page := string(files["Pages/folder-2.html"])
+	nine, ten := strings.Index(page, "scan9.jpg"), strings.Index(page, "scan10.jpg")
+	if nine < 0 || ten < nine {
+		t.Errorf("scans are missing or not in order: scan9 at %d, scan10 at %d", nine, ten)
+	}
+	if strings.Contains(page, "January 1, 1962") {
+		t.Error("a year is shown as if it were a day")
+	}
+}
+
+func TestHandoffFrameText(t *testing.T) {
+	date := func(year int, month time.Month, day int) time.Time {
+		return time.Date(year, month, day, 0, 0, 0, 0, time.UTC)
+	}
+	for _, test := range []struct {
+		from, before time.Time
+		expected     string
+	}{
+		{date(1962, 1, 1), date(1963, 1, 1), "1962"},
+		{date(1960, 1, 1), date(1970, 1, 1), "1960s"},
+		{date(1943, 1, 1), date(1946, 1, 1), "1943 to 1945"},
+		{date(1971, 7, 1), date(1971, 8, 1), "July 1971"},
+		{date(1971, 7, 4), date(1971, 7, 5), "July 4, 1971"},
+	} {
+		if got := handoffFrameText(test.from, test.before); got != test.expected {
+			t.Errorf("expected %q, got %q", test.expected, got)
+		}
 	}
 }

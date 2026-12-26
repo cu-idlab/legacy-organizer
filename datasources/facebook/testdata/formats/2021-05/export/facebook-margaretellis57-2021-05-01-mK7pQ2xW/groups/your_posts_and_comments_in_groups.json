@@ -1,0 +1,34 @@
+{
+  "group_posts": {
+    "activity_log_data": [
+      {
+        "timestamp": 1387990149,
+        "data": [
+          {
+            "comment": {
+              "timestamp": 1487976795,
+              "comment": "We finally painted the porch.",
+              "author": "Margaret Ellis",
+              "group": "Class of 1975 Reunion"
+            }
+          }
+        ],
+        "title": "Margaret Ellis added a new photo."
+      },
+      {
+        "timestamp": 1580759585,
+        "data": [
+          {
+            "comment": {
+              "timestamp": 1364080450,
+              "comment": "Thank you all for the kind words \u00e2\u009d\u00a4\u00ef\u00b8\u008f",
+              "author": "Margaret Ellis",
+              "group": "Riverside Garden Club"
+            }
+          }
+        ],
+        "title": "Margaret Ellis added a new photo."
+      }
+    ]
+  }
+}

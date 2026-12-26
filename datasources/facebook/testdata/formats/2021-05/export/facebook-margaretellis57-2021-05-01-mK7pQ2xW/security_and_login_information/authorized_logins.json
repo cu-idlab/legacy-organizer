@@ -1,0 +1,12 @@
+{
+  "recognized_devices": [
+    {
+      "name": "Made-up name 223",
+      "created_timestamp": 1382988198,
+      "updated_timestamp": 1604666790,
+      "ip_address": "203.0.113.121",
+      "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+      "datr_cookie": "s5RwSrJecxmyXYkfT9buPZdM"
+    }
+  ]
+}

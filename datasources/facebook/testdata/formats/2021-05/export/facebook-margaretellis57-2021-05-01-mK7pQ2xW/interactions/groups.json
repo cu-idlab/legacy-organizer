@@ -1,0 +1,24 @@
+{
+  "group_interactions": [
+    {
+      "name": "Quilters of the Front Range",
+      "description": "Made-up description 399",
+      "entries": [
+        {
+          "data": {
+            "name": "Made-up name 462",
+            "value": "Made-up value 271",
+            "uri": "https://www.facebook.com/made-up-page-18/"
+          }
+        },
+        {
+          "data": {
+            "name": "Made-up name 803",
+            "value": "Made-up value 180",
+            "uri": "https://www.facebook.com/made-up-page-69/"
+          }
+        }
+      ]
+    }
+  ]
+}

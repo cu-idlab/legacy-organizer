@@ -1,0 +1,24 @@
+{
+  "people_and_friends_v2": [
+    {
+      "name": "Rosa Ellis",
+      "description": "Made-up description 616",
+      "entries": [
+        {
+          "timestamp": 1451130519,
+          "data": {
+            "name": "Made-up name 446",
+            "uri": "https://www.facebook.com/made-up-page-485/"
+          }
+        },
+        {
+          "timestamp": 1608423329,
+          "data": {
+            "name": "Made-up name 521",
+            "uri": "https://www.facebook.com/made-up-page-449/"
+          }
+        }
+      ]
+    }
+  ]
+}

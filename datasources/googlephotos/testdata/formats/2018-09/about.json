@@ -1,0 +1,6 @@
+{
+	"about": "Made up, following published descriptions of the format; not from a real export. The metadata of albums is in albumData, there are folders for days, and the number of a second photo with the same name is at the end of the name of its JSON file.",
+	"import": [
+		"takeout-20180901T120000Z-001/Takeout/Google Photos"
+	]
+}

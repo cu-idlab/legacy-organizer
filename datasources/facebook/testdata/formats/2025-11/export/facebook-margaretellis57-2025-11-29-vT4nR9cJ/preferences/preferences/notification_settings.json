@@ -1,0 +1,39 @@
+{
+  "media": [],
+  "label_values": [
+    {
+      "label": "Placeholder label 1",
+      "vec": [
+        {
+          "dict": [
+            {
+              "label": "Placeholder label 1",
+              "value": "Made-up value 60"
+            },
+            {
+              "label": "Placeholder label 2",
+              "value": "Made-up value 632"
+            }
+          ]
+        },
+        {
+          "dict": [
+            {
+              "label": "Placeholder label 1",
+              "value": "Made-up value 390"
+            },
+            {
+              "label": "Placeholder label 2",
+              "value": "Made-up value 77"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Placeholder label 2",
+      "value": "Made-up value 532"
+    }
+  ],
+  "fbid": "9548564530946620"
+}

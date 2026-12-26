@@ -1,0 +1,16 @@
+{
+  "events_interactions": [
+    {
+      "name": "Choir concert",
+      "description": "Made-up description 640",
+      "entries": [
+        {
+          "timestamp": 1532267029,
+          "data": {
+            "value": "Made-up value 157"
+          }
+        }
+      ]
+    }
+  ]
+}

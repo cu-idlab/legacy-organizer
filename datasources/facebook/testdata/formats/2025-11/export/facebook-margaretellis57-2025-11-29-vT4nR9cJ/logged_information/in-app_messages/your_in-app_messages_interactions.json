@@ -1,0 +1,32 @@
+[
+  {
+    "timestamp": 1430068351,
+    "media": [],
+    "label_values": [
+      {
+        "label": "Placeholder label 1",
+        "value": "Made-up value 512"
+      },
+      {
+        "label": "Placeholder label 2",
+        "value": "Made-up value 929"
+      }
+    ],
+    "fbid": "1403804083894518"
+  },
+  {
+    "timestamp": 1604250148,
+    "media": [],
+    "label_values": [
+      {
+        "label": "Placeholder label 1",
+        "value": "Made-up value 593"
+      },
+      {
+        "label": "Placeholder label 2",
+        "value": "Made-up value 346"
+      }
+    ],
+    "fbid": "9761436932521477"
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "support_correspondence": [
+    {
+      "timestamp": 1326922714,
+      "subject": "Question about my account",
+      "messages": [
+        {
+          "from": "support@example.com",
+          "to": "Support",
+          "subject": "Question about my account",
+          "message": "A day at the caf\u00c3\u00a9 with Jos\u00c3\u00a9 \u00f0\u009f\u0098\u0080",
+          "timestamp": 1553997582,
+          "attachments": []
+        },
+        {
+          "from": "Margaret Ellis",
+          "to": "Margaret Ellis",
+          "subject": "Question about my account",
+          "message": "https://www.facebook.com/made-up-page-397/",
+          "timestamp": 1495677633,
+          "attachments": []
+        }
+      ]
+    }
+  ]
+}

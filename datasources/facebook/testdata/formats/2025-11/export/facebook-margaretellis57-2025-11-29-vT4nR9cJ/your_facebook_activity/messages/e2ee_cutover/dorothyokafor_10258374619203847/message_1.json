@@ -1,0 +1,30 @@
+{
+  "participants": [
+    {
+      "name": "Dorothy Okafor"
+    },
+    {
+      "name": "Margaret Ellis"
+    }
+  ],
+  "messages": [
+    {
+      "sender_name": "Dorothy Okafor",
+      "timestamp_ms": 1716848016675,
+      "content": "We finally painted the porch.",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    },
+    {
+      "sender_name": "Margaret Ellis",
+      "timestamp_ms": 1650260553957,
+      "content": "Thank you all for the kind words \u00e2\u009d\u00a4\u00ef\u00b8\u008f",
+      "is_geoblocked_for_viewer": false,
+      "is_unsent_image_by_messenger_kid_parent": false
+    }
+  ],
+  "title": "Dorothy Okafor",
+  "is_still_participant": true,
+  "thread_path": "e2ee_cutover/dorothyokafor_10258374619203847",
+  "magic_words": []
+}

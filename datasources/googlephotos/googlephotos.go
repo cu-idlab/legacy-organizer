@@ -22,8 +22,6 @@ package googlephotos
 
 import (
 	"context"
-	"path/filepath"
-	"strings"
 
 	"github.com/timelinize/timelinize/timeline"
 	"go.uber.org/zap"
@@ -46,14 +44,16 @@ func init() {
 
 // FileImporter imports data from a file or folder.
 type FileImporter struct {
-	filename       string
-	truncatedNames map[string]int
+	filename string
+
+	// the names of the files in the current folder, except for JSON files
+	mediaNames []string
 }
 
 // Recognize returns whether this file or folder is supported.
 func (FileImporter) Recognize(_ context.Context, dirEntry timeline.DirEntry, _ timeline.RecognizeParams) (timeline.Recognition, error) {
 	// prefer a Google Takeout archive with Google Photos data inside it
-	if dirEntry.IsDir() && strings.HasSuffix(filepath.ToSlash(dirEntry.FullPath()), googlePhotosPath) {
+	if dirEntry.IsDir() && isPhotosFolder(dirEntry) {
 		return timeline.Recognition{Confidence: .9}, nil
 	}
 	return timeline.Recognition{}, nil
@@ -63,7 +63,7 @@ func (FileImporter) Recognize(_ context.Context, dirEntry timeline.DirEntry, _ t
 func (fimp *FileImporter) FileImport(ctx context.Context, dirEntry timeline.DirEntry, params timeline.ImportParams) error {
 	fimp.filename = dirEntry.FullPath()
 
-	if strings.HasSuffix(filepath.ToSlash(dirEntry.FullPath()), googlePhotosPath) {
+	if isPhotosFolder(dirEntry) {
 		return fimp.listFromTakeoutArchive(ctx, params, dirEntry)
 	}
 

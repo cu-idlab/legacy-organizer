@@ -1,0 +1,31 @@
+[
+  {
+    "participants": [
+      "rosa.ellis",
+      "margaretellis57"
+    ],
+    "conversation": [
+      {
+        "sender": "margaretellis57",
+        "created_at": "2019-08-13T14:03:22.123456+00:00",
+        "text": "See you at the caf\u00e9? \u2615"
+      },
+      {
+        "sender": "rosa.ellis",
+        "created_at": "2019-08-13T14:01:22.123456+00:00",
+        "media": "https://example.com/photo.jpg",
+        "likes": [
+          {
+            "username": "margaretellis57",
+            "created_at": "2019-08-13T14:02:22+00:00"
+          }
+        ]
+      },
+      {
+        "sender": "rosa.ellis",
+        "created_at": "2019-08-13T14:00:22.123456+00:00",
+        "heart": "\u2764\ufe0f"
+      }
+    ]
+  }
+]

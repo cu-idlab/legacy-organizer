@@ -1,0 +1,5 @@
+{
+	"about": "The structure of a real export of 2025-11-29, with all data replaced (see facebook-copies in the project files). A list with one entry is only that entry, there are conversations in filtered_threads and e2ee_cutover, and the profile has no username. The labels in it are not real ones.",
+	"import": ["facebook-margaretellis57-2025-11-29-vT4nR9cJ"],
+	"options": {"username": "margaretellis57"}
+}

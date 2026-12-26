@@ -1,0 +1,9 @@
+{
+	"about": "Made up, following published descriptions of the format; not from a real export. Everything is in the root. Posts are in posts/your_posts.json, in a list called status_updates, and conversations are directly in the messages folder, as message.json.",
+	"import": [
+		"facebook-margaretellis57"
+	],
+	"options": {
+		"username": "margaretellis57"
+	}
+}
